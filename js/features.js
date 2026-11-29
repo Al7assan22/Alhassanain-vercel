@@ -63,7 +63,7 @@
         <span>وصول أسرع من شاشتك الرئيسية، وتعمل بدون إنترنت</span>
       </div>
       <button class="pi-yes" type="button">تثبيت</button>
-      <button class="pi-no" type="button" aria-label="إغلاق">✕</button>`;
+      <button class="pi-no" type="button" aria-label="إغلاق">${ico('close')}</button>`;
     document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add('show'));
     el.querySelector('.pi-yes').onclick = async () => {
@@ -127,7 +127,7 @@
     const info = formatHijriToday();
     const wrap = document.createElement('div');
     wrap.style.textAlign = 'center';
-    wrap.innerHTML = `<div id="hijri-pill-mount" class="hijri-pill"><span class="hp-ico">🌙</span><span>${info.text}</span><span class="hp-greg">— ${info.greg}</span></div>`;
+    wrap.innerHTML = `<div id="hijri-pill-mount" class="hijri-pill"><span class="hp-ico"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-moon\"/></svg></span><span>${info.text}</span><span class="hp-greg">— ${info.greg}</span></div>`;
     // Insert near the top of home screen
     const firstChild = home.firstElementChild;
     home.insertBefore(wrap, firstChild?.nextSibling || null);
@@ -157,7 +157,7 @@
       ctx.fillStyle = '#ffd28a';
       ctx.font = 'bold 44px "Amiri", serif';
       ctx.textAlign = 'center';
-      ctx.fillText('☾  منصة الحَسَنَيْن', W/2, 140);
+      ctx.fillText('منصة الحَسَنَيْن', W/2, 140);
 
       // Verse text wrapped
       const verse = '﴿ ' + (verseText||'') + ' ﴾';
@@ -186,7 +186,7 @@
         const a = document.createElement('a');
         a.href = url; a.download = 'ayah.png'; a.click();
         setTimeout(()=>URL.revokeObjectURL(url), 1500);
-        miniToast('تم تنزيل الصورة 📥');
+        miniToast('تم تنزيل الصورة');
       }
     } catch(e){ miniToast('تعذّر إنشاء الصورة'); }
   };
@@ -218,7 +218,7 @@
       if (modal.querySelector('.share-verse-btn')) return;
       const btn = document.createElement('button');
       btn.className = 'share-verse-btn';
-      btn.innerHTML = '📤 مشاركة الآية كصورة';
+      btn.innerHTML = '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-share\"/></svg> مشاركة الآية كصورة';
       btn.onclick = () => shareVerseAsImage(verseEl.textContent?.replace(/[﴿﴾]/g,'').trim(), refEl?.textContent?.trim());
       verseEl.insertAdjacentElement('afterend', btn);
     });
@@ -250,12 +250,12 @@
   /* ===================== 6) Islamic Occasions Countdown ===================== */
   // Reuses the accurate Umm al-Qura converter from section 2 above.
   const OCCASIONS = [
-    { m:9,  d:1,  label:'رمضان',        icon:'🌙' },
-    { m:10, d:1,  label:'عيد الفطر',     icon:'🎉' },
-    { m:12, d:9,  label:'يوم عرفة',      icon:'🕋' },
-    { m:12, d:10, label:'عيد الأضحى',    icon:'🐑' },
-    { m:1,  d:10, label:'عاشوراء',       icon:'📿' },
-    { m:1,  d:1,  label:'رأس السنة الهجرية', icon:'🌕' },
+    { m:9,  d:1,  label:'رمضان',        icon:'<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-moon\"/></svg>' },
+    { m:10, d:1,  label:'عيد الفطر',     icon:'<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-check-circle\"/></svg>' },
+    { m:12, d:9,  label:'يوم عرفة',      icon:'<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-kaaba\"/></svg>' },
+    { m:12, d:10, label:'عيد الأضحى',    icon:'<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-sparkles\"/></svg>' },
+    { m:1,  d:10, label:'عاشوراء',       icon:'<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-beads\"/></svg>' },
+    { m:1,  d:1,  label:'رأس السنة الهجرية', icon:'<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-calendar\"/></svg>' },
   ];
 
   function findNextOccasion(){
@@ -333,15 +333,15 @@
       const expectedPage = Math.min(KHATMA_TOTAL_PAGES, st.startPage + perDay*daysPassed);
       const onTrack = st.currentPage >= expectedPage;
       goalHtml = `<div class="khatma-goal ${onTrack?'on-track':'behind'}">
-        📖 ${perDay} صفحة/يوم عشان تختم في ${st.goalDays} يوم${onTrack ? ' — ماشي تمام 👏' : ' — حاول تلحّق 💪'}
+        <svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-book\"/></svg> ${perDay} صفحة/يوم عشان تختم في ${st.goalDays} يوم${onTrack ? ' — ماشي تمام ' : ' — حاول تلحّق '}
       </div>`;
     } else {
-      goalHtml = `<button class="khatma-set-goal" onclick="mshfSetKhatmaGoal()">🎯 حدد هدف ختمة</button>`;
+      goalHtml = `<button class="khatma-set-goal" onclick="mshfSetKhatmaGoal()"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-target\"/></svg> حدد هدف ختمة</button>`;
     }
 
     box.innerHTML = `
       <div class="khatma-head">
-        <span>📗 تقدّمك في القرآن</span>
+        <span><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-file\"/></svg> تقدّمك في القرآن</span>
         <span class="khatma-pct">${pct}%</span>
       </div>
       <div class="khatma-bar"><div class="khatma-bar-fill" style="width:${pct}%"></div></div>
@@ -373,8 +373,10 @@
 
   /* ===================== 8) Offline Mushaf Download ===================== */
   const MUSHAF_TOTAL_PAGES = 604;
-  const MUSHAF_API = (p) =>
-    `https://api.quran.com/api/v4/verses/by_page/${p}?fields=text_uthmani,verse_key,chapter_id,page_number,juz_number,hizb_number&per_page=300`;
+  // Same URL the reader uses (defined in script.js) so cached pages match.
+  const MUSHAF_API = (p) => (typeof window.mshfPageUrl === 'function')
+    ? window.mshfPageUrl(p)
+    : `https://api.quran.com/api/v4/verses/by_page/${p}?fields=text_uthmani,verse_key,chapter_id,page_number,juz_number,hizb_number&per_page=300`;
 
   let offlineDownloadRunning = false;
 
@@ -386,7 +388,8 @@
     }
     offlineDownloadRunning = true;
     const btn = document.getElementById('mshf-offline-btn');
-    const originalLabel = btn ? btn.textContent : '';
+    const lblEl = btn ? (btn.querySelector('.mshf-btn-lbl') || btn) : null;
+    const originalLabel = lblEl ? lblEl.textContent : '';
     if (btn) btn.disabled = true;
 
     const CONCURRENCY = 6;
@@ -406,7 +409,7 @@
           failed++;
         }
         if (btn && (done + failed) % 5 === 0){
-          btn.textContent = `⬇️ جاري التنزيل... ${done + failed}/${MUSHAF_TOTAL_PAGES}`;
+          lblEl.textContent = `جاري التنزيل... ${done + failed}/${MUSHAF_TOTAL_PAGES}`;
         }
       }
     }
@@ -415,13 +418,13 @@
 
     if (btn){
       btn.disabled = false;
-      btn.textContent = originalLabel;
+      lblEl.textContent = originalLabel;
     }
     offlineDownloadRunning = false;
     window.miniToast && miniToast(
       failed === 0
-        ? `✅ اتحمّل المصحف كامل للأوفلاين (${done}/${MUSHAF_TOTAL_PAGES})`
-        : `⚠️ اتحمّل ${done} صفحة، وفشل ${failed} — جرّب تاني وانت متصل`,
+        ? `<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-check-circle\"/></svg> اتحمّل المصحف كامل للأوفلاين (${done}/${MUSHAF_TOTAL_PAGES})`
+        : `<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-warning\"/></svg> اتحمّل ${done} صفحة، وفشل ${failed} — جرّب تاني وانت متصل`,
       3200
     );
   };
