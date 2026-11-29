@@ -523,8 +523,10 @@ body.on-mushaf .fab-ai-container { display: none !important; }
 #screen-original .mshf-lines.qcf .mshf-q-head,
 #screen-original .mshf-lines.qcf .mshf-q-bism {
   display: flex; align-items: center; justify-content: center;
-  line-height: 1; white-space: nowrap; overflow: visible;
+  line-height: 1; white-space: nowrap; overflow: hidden; direction: rtl;
 }
+#screen-original .mshf-lines.qcf .mshf-q-bism { gap: .28em; }
+#screen-original .mshf-lines.qcf .mshf-q-head { overflow: visible; }
 #screen-original .mshf-lines.qcf .mshf-q-head {
   color: var(--ban-ink); align-self: center; height: 88%;
   background: linear-gradient(180deg, var(--ban-1), var(--ban-2));
