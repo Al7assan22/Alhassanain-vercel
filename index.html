@@ -37,6 +37,10 @@
 <link rel="stylesheet" href="css/memorize.css">
 <link rel="stylesheet" href="css/features.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/mushaf.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/splash.css">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0b1220">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -61,34 +65,26 @@
 </script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="ic-crescent" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.4 8.4 0 1 0 20 14.6z"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="ic-close-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol><symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.8 4.8 1.9-4.8 1.9-1.9 4.8-1.9-4.8-4.8-1.9 4.8-1.9z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="ic-lock-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9.5" y="11.5" width="5" height="4" rx=".8"/><path d="M10.5 11.5V10.3a1.5 1.5 0 0 1 3 0v1.2"/></symbol><symbol id="ic-flame" viewBox="0 0 24 24"><path d="M12 3c.9 3.2-2.2 4.4-2.2 7.4a2.2 2.2 0 0 0 4.4 0c0-.9-.4-1.5-.6-2.4 2.6 1.4 4.4 3.9 4.4 6.7a6 6 0 0 1-12 0c0-3.2 2.1-4.8 3.1-6.5.4 1.6 1.2 1.8 1.7 1.2C12.9 8 12.5 5.5 12 3z"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6.2C9.9 4.7 6.9 4.3 4 4.8v13c2.9-.5 5.9-.1 8 1.4 2.1-1.5 5.1-1.9 8-1.4v-13c-2.9-.5-5.9-.1-8 1.4z"/><path d="M12 6.2v13"/></symbol><symbol id="ic-books" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16 5.5l4 1-3.6 13.5-4-1z"/></symbol><symbol id="ic-mosque" viewBox="0 0 24 24"><path d="M5 21V12.5a7 7 0 0 1 14 0V21"/><path d="M3 21h18M12 3v2.5M10 21v-4.5a2 2 0 0 1 4 0V21"/></symbol><symbol id="ic-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/></symbol><symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 21V5a1 1 0 0 1 1-1z"/></symbol><symbol id="ic-sunrise" viewBox="0 0 24 24"><path d="M3 19h18M6.5 19a5.5 5.5 0 0 1 11 0"/><path d="M12 6v3M5 10.5l1.8 1.8M19 10.5l-1.8 1.8M9.5 5.5L12 3l2.5 2.5"/></symbol><symbol id="ic-sunset" viewBox="0 0 24 24"><path d="M3 19h18M6.5 19a5.5 5.5 0 0 1 11 0"/><path d="M12 3v3M5 10.5l1.8 1.8M19 10.5l-1.8 1.8M9.5 4.5L12 7l2.5-2.5"/></symbol><symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol><symbol id="ic-cloud-sun" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 3v.8M3 8.5h.8M4.6 4.6l.6.6M12.4 4.6l-.6.6"/><path d="M8 20h9a4 4 0 0 0 .6-7.9 5.5 5.5 0 0 0-10.5 1.4A3.3 3.3 0 0 0 8 20z"/></symbol><symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/></symbol><symbol id="ic-hands" viewBox="0 0 24 24"><path d="M7 11V7a2 2 0 0 1 4 0v3M17 11V7a2 2 0 0 0-4 0v3"/><path d="M5 11h14v4a6 6 0 0 1-12 0z"/></symbol><symbol id="ic-beads" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.5"/><circle cx="20" cy="12" r="1.5"/><circle cx="12" cy="20" r="1.5"/><circle cx="4" cy="12" r="1.5"/></symbol><symbol id="ic-brain" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v1H7a2 2 0 0 0-2 2v3a7 7 0 1 0 14 0V8a2 2 0 0 0-2-2h-2V5a3 3 0 0 0-3-3z"/><path d="M9 18v2M15 18v2"/></symbol><symbol id="ic-radio" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M4 11l13-5"/><circle cx="8" cy="15.5" r="2"/><path d="M14 14h4M14 17h4"/></symbol><symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol><symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol><symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol><symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol><symbol id="ic-scroll" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></symbol><symbol id="ic-file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></symbol><symbol id="ic-star-fill" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></symbol><symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="ic-send" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol><symbol id="ic-kaaba" viewBox="0 0 24 24"><path d="M4 8l8-3 8 3v11l-8 2-8-2z"/><path d="M4 8l8 3 8-3M12 11v10M4 12.8l8 3 8-3"/></symbol><symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="ic-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.8M9.5 3h5"/></symbol><symbol id="ic-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.2v13.6a.6.6 0 0 0 .9.5l11-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z"/></symbol><symbol id="ic-pause" viewBox="0 0 24 24"><rect fill="currentColor" stroke="none" x="6" y="5" width="4.2" height="14" rx="1.2"/><rect fill="currentColor" stroke="none" x="13.8" y="5" width="4.2" height="14" rx="1.2"/></symbol><symbol id="ic-stop" viewBox="0 0 24 24"><rect fill="currentColor" stroke="none" x="6" y="6" width="12" height="12" rx="2"/></symbol><symbol id="ic-skip-prev" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 5.2v13.6a.6.6 0 0 0 .9.5l9-6.8a.6.6 0 0 0 0-1l-9-6.8a.6.6 0 0 0-.9.5z"/><path d="M19 5v14"/></symbol><symbol id="ic-skip-next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M19 5.2v13.6a.6.6 0 0 1-.9.5l-9-6.8a.6.6 0 0 1 0-1l9-6.8a.6.6 0 0 1 .9.5z"/><path d="M5 5v14"/></symbol><symbol id="ic-repeat" viewBox="0 0 24 24"><path d="M17 2.5l3 3-3 3"/><path d="M4 11V9.5a4 4 0 0 1 4-4h12"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 13v1.5a4 4 0 0 1-4 4H4"/></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="ic-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.7C3.6 8.6 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="ic-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.3 9.6"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></symbol><symbol id="ic-vol-2" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="ic-vol-1" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16 9a4.2 4.2 0 0 1 0 6"/></symbol><symbol id="ic-vol-x" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol><symbol id="ic-signal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13"/></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></symbol><symbol id="ic-loader" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol><symbol id="ic-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol><symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="ic-dot" viewBox="0 0 24 24"><circle fill="currentColor" stroke="none" cx="12" cy="12" r="5"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></symbol><symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></symbol><symbol id="ic-share-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></symbol><symbol id="ic-warning" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.1"/></symbol><symbol id="ic-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M5 12.5a10 10 0 0 1 3.5-2.2M10 8.6a10 10 0 0 1 9 3.9M8.5 16a5 5 0 0 1 4-1.5"/><circle cx="12" cy="19.5" r=".8" fill="currentColor" stroke="none"/></symbol><symbol id="ic-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.3L7 21l5-3 5 3-1.5-7.7"/></symbol><symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol><symbol id="ic-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol><symbol id="ic-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="ic-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="ic-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol></defs></svg>
 
 <!-- ===== SPLASH SCREEN ===== -->
-<div id="splash-screen">
-  <!-- Stars layer -->
-  <canvas id="splash-stars" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.7"></canvas>
-
-  <!-- Floating particles -->
-  <div class="splash-particles" id="splash-particles"></div>
-
-  <!-- Pulsing rings behind logo -->
-  <div class="splash-rings">
-    <div class="splash-glow-ring"></div>
-    <div class="splash-glow-ring"></div>
-    <div class="splash-glow-ring"></div>
-  </div>
-
-  <!-- Main content -->
-  <div class="splash-content">
-    <div class="splash-logo-icon">☾</div>
-    <div class="splash-title">الحَسَنَيْن</div>
-    <div class="splash-subtitle">منصة القرآن الكريم</div>
-    <div class="splash-divider"></div>
-    <div class="splash-ayah">﴿ إِنَّ هَـٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾</div>
-    <div class="splash-loader">
-      <div class="splash-dot"></div>
-      <div class="splash-dot"></div>
-      <div class="splash-dot"></div>
+<div id="splash-screen" role="status" aria-label="جارٍ التحميل">
+  <div class="sp-pattern" aria-hidden="true"></div>
+  <div class="sp-center">
+    <div class="sp-mark-wrap">
+      <svg class="sp-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="97" stroke="currentColor" stroke-opacity=".22" stroke-width="1"/>
+        <circle cx="100" cy="100" r="80" stroke="currentColor" stroke-opacity=".16" stroke-width="1" stroke-dasharray="1.5 7" stroke-linecap="round"/>
+        <circle class="sp-arc" cx="100" cy="100" r="97" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="120 600"/>
+      </svg>
+      <div class="sp-mark"><svg class="ic" aria-hidden="true"><use href="#ic-crescent"/></svg></div>
     </div>
+    <div class="sp-title">الحَسَنَيْن</div>
+    <div class="sp-sub">منصة القرآن الكريم</div>
+  </div>
+  <div class="sp-foot">
+    <div class="sp-ayah">﴿ إِنَّ هَـٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾</div>
+    <div class="sp-bar" aria-hidden="true"><i></i></div>
   </div>
 </div>
 <!-- ========================= -->
@@ -100,7 +96,7 @@
     <span></span><span></span><span></span>
   </button>
   <div class="logo" onclick="showScreen('home')">
-    <div class="logo-icon">☾</div>
+    <div class="logo-icon"><svg class="ic" aria-hidden="true"><use href="#ic-crescent"/></svg></div>
     <div>
       <div class="logo-text">الحَسَنَيْن</div>
       <div class="logo-sub">منصة القرآن الكريم</div>
@@ -109,9 +105,9 @@
   <nav id="main-nav">
     <div class="sidebar-header">
       <div class="sidebar-title">القائمة</div>
-      <button class="sidebar-close" onclick="closeSidebar()" aria-label="إغلاق">✕</button>
+      <button class="sidebar-close" onclick="closeSidebar()" aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
     </div>
-    <button class="nav-scroll-arrow nav-scroll-left" id="nav-scroll-left" onclick="scrollNav(-1)" aria-label="يسار">&#8249;</button>
+    <button class="nav-scroll-arrow nav-scroll-r" id="nav-arrow-r" onclick="scrollNav(1)" aria-label="تمرير لليمين"><svg class="ic" aria-hidden="true"><use href="#ic-chevron-right"/></svg></button>
     <div class="nav-scroll-wrap" id="nav-scroll-wrap">
     <button class="nav-btn active" onclick="showScreen('home')" id="nav-home"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>الرئيسية</span></button>
     <button class="nav-btn" onclick="showScreen('listen')" id="nav-listen"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 0 1 16 0"/><rect x="3" y="14" width="5" height="6" rx="1.5"/><rect x="16" y="14" width="5" height="6" rx="1.5"/></svg><span>استمع للقرآن</span></button>
@@ -125,7 +121,7 @@
     <button class="nav-btn" onclick="showScreen('tasbih')" id="nav-tasbih"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.5"/><circle cx="20" cy="12" r="1.5"/><circle cx="12" cy="20" r="1.5"/><circle cx="4" cy="12" r="1.5"/></svg><span>سبحة</span></button>
     <button class="nav-btn" onclick="showScreen('qibla')" id="nav-qibla"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>اتجاه القبلة</span></button>
     </div>
-    <button class="nav-scroll-arrow nav-scroll-right" id="nav-scroll-right" onclick="scrollNav(1)" aria-label="يمين">&#8250;</button>
+    <button class="nav-scroll-arrow nav-scroll-l" id="nav-arrow-l" onclick="scrollNav(-1)" aria-label="تمرير لليسار"><svg class="ic" aria-hidden="true"><use href="#ic-chevron-left"/></svg></button>
   <div class="sidebar-footer-credit">
       تم بناء المنصة بواسطة <span>الحسن حجاج</span>
       <small>لعلها تكون في ميزان حسناته</small>
@@ -186,7 +182,7 @@
 
     <!-- Verse of the Day -->
     <div class="verse-of-day">
-      <div class="vod-label">🌟 آية اليوم</div>
+      <div class="vod-label"><svg class="ic" aria-hidden="true"><use href="#ic-sparkles"/></svg> آية اليوم</div>
       <div class="vod-arabic" id="vod-text">جارٍ التحميل...</div>
       <div class="vod-ref" id="vod-ref"></div>
       <div class="vod-tafsir" id="vod-tafsir"></div>
@@ -214,14 +210,14 @@
     </div>
     <!-- Login nudge shown when user is logged out -->
     <div class="stats-login-nudge" id="stats-login-nudge" style="display:none">
-      <span>🔒</span> سجّل دخولك لتظهر إحصائياتك الشخصية
+      <span><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg></span> سجّل دخولك لتظهر إحصائياتك الشخصية
       <button onclick="openAuthModal && openAuthModal('login')">دخول</button>
     </div>
 
     <!-- Streak -->
     <div class="streak-bar">
       <div class="streak-info">
-        <div class="streak-flame">🔥</div>
+        <div class="streak-flame"><svg class="ic" aria-hidden="true"><use href="#ic-flame"/></svg></div>
         <div>
           <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;">أيام القراءة المتتالية</div>
           <div style="display:flex;align-items:baseline;gap:6px;">
@@ -237,52 +233,52 @@
     <!-- Quick Actions -->
     <div class="quick-grid">
       <div class="quick-card" onclick="showScreen('original')">
-        <div class="icon">📖</div>
+        <div class="icon"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg></div>
         <h3>افتح مصحف المدينة</h3>
         <p>المصحف الشريف كاملاً (٦٠٤ صفحة)</p>
       </div>
       <div class="quick-card" onclick="showScreen('prayer')">
-        <div class="icon">🕌</div>
+        <div class="icon"><svg class="ic" aria-hidden="true"><use href="#ic-mosque"/></svg></div>
         <h3>أوقات الصلاة</h3>
         <p>مواقيت الصلاة لموقعك الحالي</p>
       </div>
       <div class="quick-card highlight" onclick="showScreen('listen')">
-        <div class="icon">🎧</div>
+        <div class="icon"><svg class="ic" aria-hidden="true"><use href="#ic-headphones"/></svg></div>
         <h3>استمع للقرآن الكريم</h3>
         <p>٧ قراء مشاهير • تحميل السور</p>
       </div>
       <div class="quick-card" onclick="openLastRead()">
-        <div class="icon">📌</div>
+        <div class="icon"><svg class="ic" aria-hidden="true"><use href="#ic-bookmark"/></svg></div>
         <h3>آخر قراءة</h3>
         <p id="last-read-label">لم تبدأ بعد</p>
       </div>
       <div class="quick-card" onclick="showScreen('ai')">
-        <div class="icon">🤖</div>
+        <div class="icon"><svg class="ic" aria-hidden="true"><use href="#ic-sparkles"/></svg></div>
         <h3>مساعد AI</h3>
         <p>اسأل عن أي آية</p>
       </div>
       <div class="quick-card" onclick="showScreen('azkar')">
-        <div class="icon">🌅</div>
+        <div class="icon"><svg class="ic" aria-hidden="true"><use href="#ic-sunrise"/></svg></div>
         <h3>أذكار الصباح والمساء</h3>
         <p>حصن المسلم اليومي</p>
       </div>
       <div class="quick-card" onclick="showScreen('quran-duas')">
-        <div class="icon">🤲</div>
+        <div class="icon"><svg class="ic" aria-hidden="true"><use href="#ic-hands"/></svg></div>
         <h3>أدعية القرآن</h3>
         <p>كل الأدعية الواردة في القرآن</p>
       </div>
       <div class="quick-card" onclick="showScreen('tasbih')">
-        <div class="icon">📿</div>
+        <div class="icon"><svg class="ic" aria-hidden="true"><use href="#ic-beads"/></svg></div>
         <h3>سبحة إلكترونية</h3>
         <p>اذكر الله بسهولة</p>
       </div>
       <div class="quick-card highlight" onclick="showScreen('memorize')">
-        <div class="icon">🧠</div>
+        <div class="icon"><svg class="ic" aria-hidden="true"><use href="#ic-brain"/></svg></div>
         <h3>تحفيظ القرآن</h3>
         <p>تكرار، اختبار، وتتبّع التقدم</p>
       </div>
       <div class="quick-card highlight" onclick="showScreen('radio')">
-        <div class="icon">📻</div>
+        <div class="icon"><svg class="ic" aria-hidden="true"><use href="#ic-radio"/></svg></div>
         <h3>إذاعة القرآن من القاهرة</h3>
         <p>بث مباشر • تلاوات وأحاديث وبرامج دينية</p>
       </div>
@@ -301,7 +297,7 @@
       <!-- Sidebar -->
       <div class="surah-sidebar" id="surah-sidebar">
         <!-- Floating close button top-left -->
-        <button class="surah-sidebar-close-float" onclick="closeSurahSidebar()" aria-label="إغلاق">✕</button>
+        <button class="surah-sidebar-close-float" onclick="closeSurahSidebar()" aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
         <div class="sidebar-header">
           <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-left:4px">
             <h3>قائمة السور (114)</h3>
@@ -361,7 +357,7 @@
         </div>
         <div class="verses-container verse-mode-mushaf" id="verses-container">
           <div class="empty-state">
-            <div class="empty-icon">📖</div>
+            <div class="empty-icon"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg></div>
             <h3>اختر سورة من القائمة لتبدأ القراءة</h3>
           </div>
         </div>
@@ -378,17 +374,20 @@
       <!-- Navigation Panel -->
       <aside class="mshf-panel" id="mshf-panel">
         <div class="mshf-panel-head">
-          <div class="mshf-panel-tabs">
+          <div class="mshf-panel-tabs" role="tablist">
             <button class="mshf-ptab on" id="mptab-surah" onclick="mshfSwitchTab('surah')">السور</button>
             <button class="mshf-ptab" id="mptab-juz" onclick="mshfSwitchTab('juz')">الأجزاء</button>
             <button class="mshf-ptab" id="mptab-page" onclick="mshfSwitchTab('page')">الصفحات</button>
           </div>
-          <input class="mshf-psearch" type="text" placeholder="🔍 ابحث..." id="mshf-search" oninput="mshfFilter(this.value)">
+          <div class="mshf-search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
+            <input class="mshf-psearch" type="text" placeholder="ابحث عن سورة أو رقم" id="mshf-search" oninput="mshfFilter(this.value)" aria-label="بحث">
+          </div>
         </div>
         <div class="mshf-plist" id="mshf-plist"></div>
         <div class="mshf-panel-foot">
-          <button class="mshf-lastbtn" onclick="mshfGoLastPage()">📌 آخر صفحة قرأتها</button>
-          <button class="mshf-lastbtn" id="mshf-offline-btn" onclick="mshfDownloadOffline()">⬇️ تنزيل المصحف كامل للأوفلاين</button>
+          <button class="mshf-lastbtn" onclick="mshfGoLastPage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><span class="mshf-btn-lbl">متابعة من آخر صفحة</span></button>
+          <button class="mshf-lastbtn" id="mshf-offline-btn" onclick="mshfDownloadOffline()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg><span class="mshf-btn-lbl">تنزيل المصحف للأوفلاين</span></button>
         </div>
       </aside>
 
@@ -396,15 +395,13 @@
       <div class="mshf-reader">
         <!-- Top Toolbar -->
         <div class="mshf-toolbar">
-          <button class="mshf-tbtn" onclick="mshfTogglePanel()" title="القائمة">☰</button>
-          <div class="mshf-pinfo" id="mshf-pinfo">المصحف الشريف</div>
-          <input class="mshf-pinput" type="number" min="1" max="604" id="mshf-pinput" title="انتقل لصفحة" onchange="mshfGoPage(this.value)" placeholder="ص">
-
-          <button class="mshf-tbtn accent" onclick="mshfPlayPage()" title="استمع للصفحة">🎧</button>
-          <button class="mshf-tbtn on" id="mshf-bm-btn" onclick="mshfToggleBookmark()" title="حفظ الصفحة">🔖</button>
-          <!-- (PDF / Share / Dual buttons removed by user request) -->
-          <button class="mshf-tbtn wide" onclick="mshfCycleMode()" id="mshf-mode-btn" title="وضع العرض">🌙 ليلي</button>
-          <button class="mshf-tbtn" onclick="mshfFullscreen()" title="ملء الشاشة">⛶</button>
+          <button class="mshf-tbtn" onclick="mshfTogglePanel()" title="الفهرس" aria-label="الفهرس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+          <div class="mshf-pinfo" id="mshf-pinfo" aria-live="polite">المصحف الشريف</div>
+          <input class="mshf-pinput" type="number" min="1" max="604" id="mshf-pinput" title="انتقل لصفحة" aria-label="رقم الصفحة" onchange="mshfGoPage(this.value)" placeholder="ص">
+          <button class="mshf-tbtn accent" onclick="mshfPlayPage()" title="استمع للصفحة" aria-label="استمع للصفحة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/></svg></button>
+          <button class="mshf-tbtn" id="mshf-bm-btn" onclick="mshfToggleBookmark()" title="حفظ الصفحة" aria-label="حفظ الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11a1 1 0 0 1 1 1v16l-6.5-4.2L5.5 21V5a1 1 0 0 1 1-1z"/></svg></button>
+          <button class="mshf-tbtn" onclick="mshfCycleMode()" id="mshf-mode-btn" title="وضع العرض" aria-label="وضع العرض"></button>
+          <button class="mshf-tbtn" onclick="mshfFullscreen()" title="ملء الشاشة" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         </div>
 
         <!-- Page Stage -->
@@ -428,13 +425,13 @@
 
         <!-- Bottom navigation bar -->
         <div class="mshf-bottombar">
-          <button class="mshf-navbtn" onclick="mshfPrev()" title="الصفحة السابقة" aria-label="السابقة">›</button>
+          <button class="mshf-navbtn" onclick="mshfPrev()" title="الصفحة السابقة" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="mshf-slider-wrap">
-            <span class="mshf-slider-label" style="color:var(--gold);font-weight:900" id="mshf-pg-lbl">١</span>
-            <input class="mshf-slider" type="range" min="1" max="604" value="1" id="mshf-slider" oninput="mshfOnSlider(this.value)">
+            <span class="mshf-slider-label cur" id="mshf-pg-lbl">١</span>
+            <input class="mshf-slider" type="range" min="1" max="604" value="1" id="mshf-slider" oninput="mshfOnSlider(this.value)" aria-label="التنقل بين الصفحات">
             <span class="mshf-slider-label">٦٠٤</span>
           </div>
-          <button class="mshf-navbtn" onclick="mshfNext()" title="الصفحة التالية" aria-label="التالية">‹</button>
+          <button class="mshf-navbtn" onclick="mshfNext()" title="الصفحة التالية" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         </div>
       </div>
     </div>
@@ -444,21 +441,21 @@
   <!-- PRAYER TIMES SCREEN -->
   <div class="screen" id="screen-prayer">
     <div class="pg-hero">
-      <div class="pg-badge">🕌 مواقيت الصلاة</div>
+      <div class="pg-badge"><svg class="ic" aria-hidden="true"><use href="#ic-mosque"/></svg> مواقيت الصلاة</div>
       <h1>أوقات الصلاة</h1>
       <p id="pg-prayer-sub">جارٍ تحميل التاريخ...</p>
-      <div class="pg-hero-meta"><span class="pg-chip" id="pg-prayer-city">📍 ...</span></div>
+      <div class="pg-hero-meta"><span class="pg-chip" id="pg-prayer-city"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg> ...</span></div>
     </div>
     <div class="pg-toolbar">
-      <button class="pg-btn primary" onclick="detectLocation()">📍 تحديد موقعي بدقة</button>
+      <button class="pg-btn primary" onclick="detectLocation()"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg> تحديد موقعي بدقة</button>
     </div>
     <div class="pg-state" id="pg-prayer-state"></div>
     <div id="pg-prayer-body" style="display:none">
       <div class="pg-next" id="pg-next"></div>
       <div class="pg-times" id="pg-times"></div>
-      <div class="pg-card"><h3>📅 الأيام القادمة</h3><div class="pg-week" id="pg-week"></div></div>
+      <div class="pg-card"><h3><svg class="ic" aria-hidden="true"><use href="#ic-calendar"/></svg> الأيام القادمة</h3><div class="pg-week" id="pg-week"></div></div>
       <details class="pg-card pg-settings">
-        <summary>⚙️ إعدادات الحساب والمدينة</summary>
+        <summary><svg class="ic" aria-hidden="true"><use href="#ic-gear"/></svg> إعدادات الحساب والمدينة</summary>
         <div class="pg-settings-grid">
           <div class="pg-field"><label>مدينة أخرى</label>
             <div class="row"><input class="pg-input" id="pg-city-q" placeholder="مثال: الإسكندرية" onkeydown="if(event.key==='Enter')pgCitySearch()"><button class="pg-btn sm" onclick="pgCitySearch()">بحث</button></div></div>
@@ -484,7 +481,7 @@
   <!-- SEARCH SCREEN -->
   <div class="screen" id="screen-search">
     <div class="search-hero">
-      <h2>🔍 البحث في القرآن الكريم</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> البحث في القرآن الكريم</h2>
       <p>ابحث بالكلمة أو الموضوع</p>
       <div class="search-big">
         <input type="text" id="search-input" placeholder="اكتب كلمة أو موضوعاً..." onkeydown="if(event.key==='Enter')doSearch()">
@@ -507,19 +504,19 @@
   <!-- GOALS SCREEN -->
   <div class="screen" id="screen-goals">
     <div class="screen-header">
-      <div class="screen-title">🎯 الأهداف والخطط</div>
+      <div class="screen-title"><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg> الأهداف والخطط</div>
       <button class="goal-btn" style="width:auto;padding:9px 18px" onclick="openGoalModal()">+ هدف جديد</button>
     </div>
     <div class="goals-grid" id="goals-grid">
       <div class="empty-state" style="grid-column:1/-1">
-        <div class="empty-icon">🎯</div>
+        <div class="empty-icon"><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg></div>
         <h3>لا توجد أهداف بعد</h3>
         <p style="color:var(--text-muted);margin-top:8px">اضغط على "هدف جديد" لتبدأ رحلتك</p>
       </div>
     </div>
     <!-- Daily Plan -->
     <div id="daily-plan-section" style="display:none">
-      <div class="screen-title" style="font-size:18px;margin-bottom:16px">📅 خطتك اليومية</div>
+      <div class="screen-title" style="font-size:18px;margin-bottom:16px"><svg class="ic" aria-hidden="true"><use href="#ic-calendar"/></svg> خطتك اليومية</div>
       <div id="daily-plan-content" class="goals-grid"></div>
     </div>
   </div>
@@ -529,18 +526,18 @@
   <!-- AZKAR SCREEN -->
   <div class="screen" id="screen-azkar">
     <div class="pg-hero">
-      <div class="pg-badge">🌅 حصن المسلم</div>
+      <div class="pg-badge"><svg class="ic" aria-hidden="true"><use href="#ic-sunrise"/></svg> حصن المسلم</div>
       <h1>أذكار الصباح والمساء</h1>
       <p id="pg-az-sub"></p>
     </div>
     <div class="pg-seg">
-      <button class="active" id="azkar-tab-morning" onclick="renderAzkar('morning')">☀️ أذكار الصباح</button>
-      <button id="azkar-tab-evening" onclick="renderAzkar('evening')">🌙 أذكار المساء</button>
+      <button class="active" id="azkar-tab-morning" onclick="renderAzkar('morning')"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg> أذكار الصباح</button>
+      <button id="azkar-tab-evening" onclick="renderAzkar('evening')"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg> أذكار المساء</button>
     </div>
     <div class="pg-progress">
       <span class="lbl" id="pg-az-lbl"></span>
       <div class="bar"><i id="pg-az-bar"></i></div>
-      <button class="pg-btn sm" onclick="mshfAzkarResetAll()">🔄 إعادة الكل</button>
+      <button class="pg-btn sm" onclick="mshfAzkarResetAll()"><svg class="ic" aria-hidden="true"><use href="#ic-refresh"/></svg> إعادة الكل</button>
     </div>
     <div class="pg-list" id="azkar-grid"></div>
   </div>
@@ -579,7 +576,7 @@
           <button class="tt-btn active" data-target="33"  onclick="setTasbihTarget(33)">33</button>
           <button class="tt-btn"        data-target="99"  onclick="setTasbihTarget(99)">99</button>
           <button class="tt-btn"        data-target="100" onclick="setTasbihTarget(100)">100</button>
-          <button class="tt-btn tt-reset" onclick="resetTasbih()" title="تصفير">↺</button>
+          <button class="tt-btn tt-reset" onclick="resetTasbih()" title="تصفير"><svg class="ic" aria-hidden="true"><use href="#ic-refresh"/></svg></button>
           <button class="tt-btn tt-reset" onclick="resetTasbih()">تصفير</button>
         </div>
       </div>
@@ -589,12 +586,12 @@
   <!-- QURANIC DUAS SCREEN -->
   <div class="screen" id="screen-quran-duas">
     <div class="pg-hero">
-      <div class="pg-badge">📜 كنوز الدعاء</div>
+      <div class="pg-badge"><svg class="ic" aria-hidden="true"><use href="#ic-scroll"/></svg> كنوز الدعاء</div>
       <h1>أدعية القرآن الكريم</h1>
       <p>الأدعية التي وردت في كتاب الله، مع ذكر السورة ورقم الآية.</p>
     </div>
-    <div class="pg-search"><span>🔍</span><input class="pg-input" type="search" placeholder="ابحث في الأدعية..." oninput="duaSearch(this.value)"></div>
-    <div class="pg-filters"><span class="pg-chip" id="pg-du-count"></span><button class="pg-chip" onclick="duaOnlyFav(this)">★ المفضلة فقط</button></div>
+    <div class="pg-search"><span><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg></span><input class="pg-input" type="search" placeholder="ابحث في الأدعية..." oninput="duaSearch(this.value)"></div>
+    <div class="pg-filters"><span class="pg-chip" id="pg-du-count"></span><button class="pg-chip" onclick="duaOnlyFav(this)"><svg class="ic" aria-hidden="true"><use href="#ic-star-fill"/></svg> المفضلة فقط</button></div>
     <div class="pg-list" id="quran-duas-grid"></div>
   </div>
 
@@ -604,18 +601,18 @@
     <div class="listen-hero">
       <div class="lh-bg"></div>
       <div class="lh-content">
-        <div class="lh-badge">🎧 استمع للقرآن الكريم</div>
+        <div class="lh-badge"><svg class="ic" aria-hidden="true"><use href="#ic-headphones"/></svg> استمع للقرآن الكريم</div>
         <h1>تلاوات بأصوات أشهر القراء</h1>
         <p>اختر القارئ ثم استمع للسورة كاملة أو حمّلها للاستماع دون اتصال</p>
       </div>
     </div>
 
-    <div class="listen-section-title">👤 اختر القارئ</div>
+    <div class="listen-section-title"><svg class="ic" aria-hidden="true"><use href="#ic-user"/></svg> اختر القارئ</div>
     <div class="reciter-row" id="listen-reciters"></div>
 
     <div class="listen-toolbar">
-      <div class="listen-section-title" style="margin:0">📚 السور (114)</div>
-      <input type="text" class="listen-search" placeholder="🔍 ابحث عن سورة..." oninput="listenFilter(this.value)">
+      <div class="listen-section-title" style="margin:0"><svg class="ic" aria-hidden="true"><use href="#ic-books"/></svg> السور (114)</div>
+      <input type="text" class="listen-search" placeholder="ابحث عن سورة..." oninput="listenFilter(this.value)">
     </div>
     <div class="listen-grid" id="listen-grid">
       <div class="empty-state" style="grid-column:1/-1"><div class="spinner"></div><h3>جارٍ التحميل...</h3></div>
@@ -624,7 +621,7 @@
 
   <!-- AI SCREEN -->
   <div class="screen" id="screen-ai">
-    <div class="screen-title" style="margin-bottom:16px">🤖 المساعد القرآني الذكي</div>
+    <div class="screen-title" style="margin-bottom:16px"><svg class="ic" aria-hidden="true"><use href="#ic-sparkles"/></svg> المساعد القرآني الذكي</div>
     <div class="ai-chat">
       <div class="ai-suggestions">
         <span class="ai-sug" onclick="askAI('ما معنى آية الكرسي؟')">ما معنى آية الكرسي؟</span>
@@ -634,16 +631,16 @@
       </div>
       <div class="ai-messages" id="ai-messages">
         <div class="ai-msg">
-          <div class="ai-avatar bot">☾</div>
+          <div class="ai-avatar bot"><svg class="ic" aria-hidden="true"><use href="#ic-crescent"/></svg></div>
           <div class="ai-bubble">
-            السلام عليكم 🌙<br>
+            السلام عليكم <svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg><br>
             أنا مساعدك القرآني الذكي. يمكنك سؤالي عن أي آية كريمة، أو طلب التفسير، أو البحث عن موضوع معين في القرآن الكريم.
           </div>
         </div>
       </div>
       <div class="ai-input-row">
         <input type="text" id="ai-input" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')sendAI()">
-        <button class="ai-send-btn" onclick="sendAI()">➤</button>
+        <button class="ai-send-btn" onclick="sendAI()"><svg class="ic" aria-hidden="true"><use href="#ic-send"/></svg></button>
       </div>
     </div>
   </div>
@@ -653,10 +650,10 @@
   <!-- ============ QIBLA SCREEN ============ -->
   <div class="screen" id="screen-qibla">
     <div class="pg-hero">
-      <div class="pg-badge">🕋 نحو بيت الله الحرام</div>
+      <div class="pg-badge"><svg class="ic" aria-hidden="true"><use href="#ic-kaaba"/></svg> نحو بيت الله الحرام</div>
       <h1>اتجاه القبلة</h1>
       <p>حدّد موقعك وفعّل البوصلة، وحرّك هاتفك حتى يستقر السهم الذهبي أعلى القرص.</p>
-      <div class="pg-hero-meta"><span class="pg-chip" id="qb-city">📍 لم يُحدَّد الموقع بعد</span></div>
+      <div class="pg-hero-meta"><span class="pg-chip" id="qb-city"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg> لم يُحدَّد الموقع بعد</span></div>
     </div>
     <div class="qb">
       <div class="qb-card qb-dial-card">
@@ -673,14 +670,14 @@
         </div>
         <div class="pg-card">
           <div class="qb-actions">
-            <button class="pg-btn primary" onclick="qiblaRequestLocation()">📍 تحديد موقعي</button>
-            <button class="pg-btn" id="qb-compass-btn" onclick="qiblaEnableCompass()">🧭 تفعيل البوصلة</button>
+            <button class="pg-btn primary" onclick="qiblaRequestLocation()"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg> تحديد موقعي</button>
+            <button class="pg-btn" id="qb-compass-btn" onclick="qiblaEnableCompass()"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg> تفعيل البوصلة</button>
           </div>
           <div class="pg-field" style="margin-top:14px"><label>أو ابحث عن مدينة</label>
             <div class="row"><input class="pg-input" id="qb-city-q" placeholder="مثال: طنطا" onkeydown="if(event.key==='Enter')qiblaCity()"><button class="pg-btn sm" onclick="qiblaCity()">بحث</button></div></div>
         </div>
         <div class="pg-card qb-tips">
-          <h3>💡 لدقة أفضل</h3>
+          <h3><svg class="ic" aria-hidden="true"><use href="#ic-bulb"/></svg> لدقة أفضل</h3>
           <ul>
             <li>أمسك الهاتف أفقيًا ومستويًا وبعيدًا عن المعادن والمغناطيس.</li>
             <li>لو القراءة مضطربة، حرّك الهاتف على شكل رقم ٨ لمعايرة البوصلة.</li>
@@ -695,14 +692,14 @@
   <!-- ============ MEMORIZE SCREEN ============ -->
   <div class="screen" id="screen-memorize">
     <div class="pg-hero">
-      <div class="pg-badge">🧠 ميزة التحفيظ الجديدة</div>
+      <div class="pg-badge"><svg class="ic" aria-hidden="true"><use href="#ic-brain"/></svg> ميزة التحفيظ الجديدة</div>
       <h1>احفظ القرآن الكريم بطريقة منظمة</h1>
       <p>اختر السورة والآيات، استمع، كرّر، اختبر نفسك، وتابع تقدّمك خطوة بخطوة بإذن الله.</p>
     </div>
 
     <!-- Top stats -->
     <div class="stats-login-nudge" id="memo-login-nudge" style="display:none">
-      <span>🔒</span> سجّل دخولك لتظهر إحصائيات حفظك
+      <span><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg></span> سجّل دخولك لتظهر إحصائيات حفظك
       <button onclick="openAuthModal('login')">دخول</button>
     </div>
     <div class="memo-stats">
@@ -714,7 +711,7 @@
 
     <!-- Setup -->
     <div class="memo-setup">
-      <div class="memo-section-title">⚙️ إعداد جلسة الحفظ</div>
+      <div class="memo-section-title"><svg class="ic" aria-hidden="true"><use href="#ic-gear"/></svg> إعداد جلسة الحفظ</div>
       <div class="memo-row">
         <div class="memo-field">
           <label>السورة</label>
@@ -730,7 +727,7 @@
         </div>
       </div>
 
-      <div class="memo-section-title" style="margin-top:8px">🎙️ القارئ</div>
+      <div class="memo-section-title" style="margin-top:8px"><svg class="ic" aria-hidden="true"><use href="#ic-mic"/></svg> القارئ</div>
       <div class="memo-reciters" id="memo-reciter-chips"></div>
 
       <div class="memo-row">
@@ -744,7 +741,7 @@
         </div>
         <div class="memo-field" style="justify-content:flex-end">
           <label style="opacity:0">.</label>
-          <button class="memo-load-btn" id="memo-load-btn" type="button">🚀 ابدأ الحفظ</button>
+          <button class="memo-load-btn" id="memo-load-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg> ابدأ الحفظ</button>
         </div>
       </div>
     </div>
@@ -753,24 +750,24 @@
     <div class="memo-timer-card">
       <div class="memo-timer-display" id="memo-timer-display">15:00</div>
       <div class="memo-timer-info">
-        <div class="lbl">⏱️ مؤقت الجلسة</div>
+        <div class="lbl"><svg class="ic" aria-hidden="true"><use href="#ic-timer"/></svg> مؤقت الجلسة</div>
         <div class="sub" id="memo-timer-sub">جلسة غير نشطة</div>
       </div>
       <div class="memo-timer-actions">
-        <button class="memo-tool-btn" id="memo-session-start" type="button">▶ بدء الجلسة</button>
-        <button class="memo-tool-btn danger" id="memo-session-stop" type="button" style="display:none">■ إيقاف</button>
+        <button class="memo-tool-btn" id="memo-session-start" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg> بدء الجلسة</button>
+        <button class="memo-tool-btn danger" id="memo-session-stop" type="button" style="display:none"><svg class="ic" aria-hidden="true"><use href="#ic-stop"/></svg> إيقاف</button>
       </div>
     </div>
 
     <!-- Workspace -->
     <div class="memo-workspace" id="memo-workspace">
       <div class="memo-toolbar">
-        <button class="memo-tool-btn" id="memo-play-btn" type="button">▶ تشغيل التلاوة</button>
-        <button class="memo-tool-btn" id="memo-prev-btn" type="button">⏮ السابقة</button>
-        <button class="memo-tool-btn" id="memo-next-btn" type="button">⏭ التالية</button>
-        <button class="memo-tool-btn" id="memo-auto-btn" type="button">🔁 تكرار تلقائي</button>
-        <button class="memo-tool-btn" id="memo-hide-btn" type="button">🙈 إخفاء النص</button>
-        <button class="memo-tool-btn" id="memo-test-btn" type="button">🧠 وضع الاختبار</button>
+        <button class="memo-tool-btn" id="memo-play-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg> تشغيل التلاوة</button>
+        <button class="memo-tool-btn" id="memo-prev-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-skip-prev"/></svg> السابقة</button>
+        <button class="memo-tool-btn" id="memo-next-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-skip-next"/></svg> التالية</button>
+        <button class="memo-tool-btn" id="memo-auto-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-repeat"/></svg> تكرار تلقائي</button>
+        <button class="memo-tool-btn" id="memo-hide-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-eye-off"/></svg> إخفاء النص</button>
+        <button class="memo-tool-btn" id="memo-test-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-brain"/></svg> وضع الاختبار</button>
         <div class="memo-current-info" id="memo-current-info">—</div>
       </div>
 
@@ -787,17 +784,17 @@
       </div>
 
       <div class="memo-mark-row">
-        <button class="memo-tool-btn" id="memo-mark-one" type="button">✅ علِّم الآية الحالية كمحفوظة</button>
-        <button class="memo-tool-btn" id="memo-mark-all" type="button">📚 علِّم الكل كمحفوظ</button>
-        <button class="memo-tool-btn danger" id="memo-unmark" type="button">↩ إلغاء حفظ الآية الحالية</button>
+        <button class="memo-tool-btn" id="memo-mark-one" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-check-circle"/></svg> علِّم الآية الحالية كمحفوظة</button>
+        <button class="memo-tool-btn" id="memo-mark-all" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-books"/></svg> علِّم الكل كمحفوظ</button>
+        <button class="memo-tool-btn danger" id="memo-unmark" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-undo"/></svg> إلغاء حفظ الآية الحالية</button>
       </div>
     </div>
 
     <!-- Overall Progress -->
     <div class="memo-progress-section">
-      <div class="memo-section-title">📊 تقدّمك في الحفظ</div>
+      <div class="memo-section-title"><svg class="ic" aria-hidden="true"><use href="#ic-chart"/></svg> تقدّمك في الحفظ</div>
       <div class="memo-surah-list" id="memo-surah-list">
-        <div class="memo-empty-progress">📖 لم تبدأ الحفظ بعد. اختر سورة من الأعلى للبداية.</div>
+        <div class="memo-empty-progress"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg> لم تبدأ الحفظ بعد. اختر سورة من الأعلى للبداية.</div>
       </div>
     </div>
   </div>
@@ -805,7 +802,7 @@
     <!-- RADIO SCREEN -->
     <div class="screen" id="screen-radio">
       <div class="radio-hero">
-        <div class="radio-hero-badge">📻 بث مباشر</div>
+        <div class="radio-hero-badge"><svg class="ic" aria-hidden="true"><use href="#ic-radio"/></svg> بث مباشر</div>
         <h1>إذاعة القرآن الكريم</h1>
         <p>بثٌّ مباشر على مدار الساعة من القاهرة ومكة المكرمة والمدينة المنورة.</p>
       </div>
@@ -836,12 +833,12 @@
 
         <div class="radio-controls">
           <button class="radio-btn-main" id="radio-toggle-btn" type="button" onclick="toggleRadio()" aria-label="تشغيل/إيقاف">
-            <span id="radio-toggle-icon">▶</span>
+            <span id="radio-toggle-icon"><svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg></span>
           </button>
         </div>
 
         <div class="radio-volume-row">
-          <button class="radio-vol-btn" type="button" onclick="toggleRadioMute()" id="radio-mute-btn" aria-label="كتم">🔊</button>
+          <button class="radio-vol-btn" type="button" onclick="toggleRadioMute()" id="radio-mute-btn" aria-label="كتم"><svg class="ic" aria-hidden="true"><use href="#ic-vol-2"/></svg></button>
           <input type="range" id="radio-volume" min="0" max="100" value="80" class="radio-volume-slider"
             oninput="setRadioVolume(this.value)" aria-label="مستوى الصوت">
           <span class="radio-vol-value" id="radio-vol-value">80%</span>
@@ -851,7 +848,7 @@
       </div>
 
       <div class="radio-stations">
-        <div class="memo-section-title">📡 اختر المحطة</div>
+        <div class="memo-section-title"><svg class="ic" aria-hidden="true"><use href="#ic-signal"/></svg> اختر المحطة</div>
         <div class="radio-station-grid" id="radio-station-grid"></div>
       </div>
 
@@ -885,7 +882,7 @@
 
       </select>
     </div>
-    <button class="a-btn close-btn" onclick="closePlayer()" title="إغلاق">✕</button>
+    <button class="a-btn close-btn" onclick="closePlayer()" title="إغلاق"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
   </div>
   <!-- Row 2: progress bar -->
   <div class="audio-progress">
@@ -934,31 +931,31 @@
 <!-- GOAL MODAL -->
 <div class="modal-overlay" id="goal-modal">
   <div class="modal">
-    <h3>🎯 اختر هدفك</h3>
+    <h3><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg> اختر هدفك</h3>
     <div class="goal-options">
       <div class="goal-option" onclick="selectGoalOption('khatma30')">
-        <div class="go-icon">📚</div>
+        <div class="go-icon"><svg class="ic" aria-hidden="true"><use href="#ic-books"/></svg></div>
         <div>
           <h4>ختم القرآن في 30 يوم</h4>
           <p>~208 آية يومياً</p>
         </div>
       </div>
       <div class="goal-option" onclick="selectGoalOption('khatma60')">
-        <div class="go-icon">📖</div>
+        <div class="go-icon"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg></div>
         <div>
           <h4>ختم القرآن في 60 يوم</h4>
           <p>~104 آية يومياً</p>
         </div>
       </div>
       <div class="goal-option" onclick="selectGoalOption('amma')">
-        <div class="go-icon">🧠</div>
+        <div class="go-icon"><svg class="ic" aria-hidden="true"><use href="#ic-brain"/></svg></div>
         <div>
           <h4>حفظ جزء عم</h4>
           <p>37 سورة • 564 آية</p>
         </div>
       </div>
       <div class="goal-option" onclick="selectGoalOption('daily10')">
-        <div class="go-icon">⚡</div>
+        <div class="go-icon"><svg class="ic" aria-hidden="true"><use href="#ic-bolt"/></svg></div>
         <div>
           <h4>ورد يومي — 10 آيات</h4>
           <p>أقل ما يكفي للمداومة</p>
@@ -967,7 +964,7 @@
     </div>
     <div class="modal-buttons">
       <button class="modal-btn secondary" onclick="closeGoalModal()">إلغاء</button>
-      <button class="modal-btn primary" onclick="confirmGoal()">ابدأ الآن ✓</button>
+      <button class="modal-btn primary" onclick="confirmGoal()">ابدأ الآن <svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg></button>
     </div>
   </div>
 </div>
@@ -977,11 +974,11 @@
 <!-- Main Auth Modal (Login / Signup / Forgot) -->
 <div class="auth-overlay" id="auth-overlay" onclick="closeAuthOnOverlay(event)">
   <div class="auth-modal" id="auth-modal">
-    <button class="auth-modal-close" onclick="closeAuthModal()">✕</button>
+    <button class="auth-modal-close" onclick="closeAuthModal()"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
     
     <!-- LOGIN PANEL -->
     <div class="auth-panel" id="panel-login">
-      <div class="auth-logo">☾</div>
+      <div class="auth-logo"><svg class="ic" aria-hidden="true"><use href="#ic-crescent"/></svg></div>
       <h2 class="auth-title">مرحباً بعودتك</h2>
       <p class="auth-sub">سجّل دخولك للاستمرار في رحلتك مع القرآن</p>
       <button type="button" class="auth-btn google-btn" onclick="handleGoogleLogin()">
@@ -997,14 +994,14 @@
         <label>كلمة المرور</label>
         <div class="password-wrapper">
           <input type="password" id="login-password" placeholder="••••••••" dir="ltr" autocomplete="current-password">
-          <button class="toggle-eye" onclick="togglePasswordVis('login-password', this)" type="button">👁</button>
+          <button class="toggle-eye" onclick="togglePasswordVis('login-password', this)" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
         </div>
       </div>
       <button class="auth-forgot-link" onclick="switchPanel('forgot')">نسيت كلمة المرور؟</button>
       <div class="auth-error" id="login-error"></div>
       <button class="auth-btn primary" id="login-submit-btn" onclick="handleLogin()">
         <span class="btn-text">تسجيل الدخول</span>
-        <span class="btn-loader" style="display:none">⏳</span>
+        <span class="btn-loader" style="display:none"><svg class="ic" aria-hidden="true"><use href="#ic-loader"/></svg></span>
       </button>
       <p class="auth-switch">ليس لديك حساب؟ <button onclick="switchPanel('signup')">إنشاء حساب</button></p>
       <button type="button" class="auth-skip" onclick="closeAuthModal()">تخطي — تصفّح كزائر</button>
@@ -1012,7 +1009,7 @@
 
     <!-- SIGNUP PANEL -->
     <div class="auth-panel" id="panel-signup" style="display:none">
-      <div class="auth-logo">☾</div>
+      <div class="auth-logo"><svg class="ic" aria-hidden="true"><use href="#ic-crescent"/></svg></div>
       <h2 class="auth-title">إنشاء حساب جديد</h2>
       <p class="auth-sub">انضم إلى مجتمع القرآن الكريم</p>
       <button type="button" class="auth-btn google-btn" onclick="handleGoogleLogin()">
@@ -1036,7 +1033,7 @@
         <label>كلمة المرور</label>
         <div class="password-wrapper">
           <input type="password" id="signup-password" placeholder="8 أحرف على الأقل" dir="ltr" autocomplete="new-password">
-          <button class="toggle-eye" onclick="togglePasswordVis('signup-password', this)" type="button">👁</button>
+          <button class="toggle-eye" onclick="togglePasswordVis('signup-password', this)" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
         </div>
         <div class="password-strength" id="pass-strength-bar">
           <div class="strength-fill" id="strength-fill"></div>
@@ -1047,13 +1044,13 @@
         <label>تأكيد كلمة المرور</label>
         <div class="password-wrapper">
           <input type="password" id="signup-confirm" placeholder="أعد إدخال كلمة المرور" dir="ltr" autocomplete="new-password">
-          <button class="toggle-eye" onclick="togglePasswordVis('signup-confirm', this)" type="button">👁</button>
+          <button class="toggle-eye" onclick="togglePasswordVis('signup-confirm', this)" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
         </div>
       </div>
       <div class="auth-error" id="signup-error"></div>
       <button class="auth-btn primary" id="signup-submit-btn" onclick="handleSignup()">
         <span class="btn-text">إنشاء الحساب</span>
-        <span class="btn-loader" style="display:none">⏳</span>
+        <span class="btn-loader" style="display:none"><svg class="ic" aria-hidden="true"><use href="#ic-loader"/></svg></span>
       </button>
       <p class="auth-switch">لديك حساب بالفعل؟ <button onclick="switchPanel('login')">تسجيل الدخول</button></p>
       <button type="button" class="auth-skip" onclick="closeAuthModal()">تخطي — تصفّح كزائر</button>
@@ -1061,7 +1058,7 @@
 
     <!-- FORGOT PASSWORD PANEL -->
     <div class="auth-panel" id="panel-forgot" style="display:none">
-      <div class="auth-logo">🔑</div>
+      <div class="auth-logo"><svg class="ic" aria-hidden="true"><use href="#ic-key"/></svg></div>
       <h2 class="auth-title">نسيت كلمة المرور؟</h2>
       <p class="auth-sub">أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين</p>
       <div class="auth-field">
@@ -1072,9 +1069,9 @@
       <div class="auth-success" id="forgot-success"></div>
       <button class="auth-btn primary" id="forgot-submit-btn" onclick="handleForgotPassword()">
         <span class="btn-text">إرسال رابط الاسترداد</span>
-        <span class="btn-loader" style="display:none">⏳</span>
+        <span class="btn-loader" style="display:none"><svg class="ic" aria-hidden="true"><use href="#ic-loader"/></svg></span>
       </button>
-      <p class="auth-switch"><button onclick="switchPanel('login')">← العودة لتسجيل الدخول</button></p>
+      <p class="auth-switch"><button onclick="switchPanel('login')"><svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"/></svg> العودة لتسجيل الدخول</button></p>
     </div>
   </div>
 </div>
@@ -1082,8 +1079,8 @@
 <!-- Edit Username Modal -->
 <div class="auth-overlay" id="edit-username-overlay" onclick="closeEditUsernameOnOverlay(event)">
   <div class="auth-modal small-modal">
-    <button class="auth-modal-close" onclick="closeEditUsername()">✕</button>
-    <div class="auth-logo">✏️</div>
+    <button class="auth-modal-close" onclick="closeEditUsername()"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
+    <div class="auth-logo"><svg class="ic" aria-hidden="true"><use href="#ic-edit"/></svg></div>
     <h2 class="auth-title">تعديل اسم المستخدم</h2>
     <div class="auth-field">
       <label>اسم المستخدم الجديد</label>
@@ -1092,7 +1089,7 @@
     <div class="auth-error" id="edit-username-error"></div>
     <button class="auth-btn primary" id="edit-username-btn" onclick="handleEditUsername()">
       <span class="btn-text">حفظ التغييرات</span>
-      <span class="btn-loader" style="display:none">⏳</span>
+      <span class="btn-loader" style="display:none"><svg class="ic" aria-hidden="true"><use href="#ic-loader"/></svg></span>
     </button>
   </div>
 </div>
@@ -1100,34 +1097,34 @@
 <!-- Change Password Modal -->
 <div class="auth-overlay" id="change-pass-overlay" onclick="closeChangePassOnOverlay(event)">
   <div class="auth-modal small-modal">
-    <button class="auth-modal-close" onclick="closeChangePassword()">✕</button>
-    <div class="auth-logo">🔐</div>
+    <button class="auth-modal-close" onclick="closeChangePassword()"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
+    <div class="auth-logo"><svg class="ic" aria-hidden="true"><use href="#ic-lock-shield"/></svg></div>
     <h2 class="auth-title">تغيير كلمة المرور</h2>
     <div class="auth-field">
       <label>كلمة المرور الحالية</label>
       <div class="password-wrapper">
         <input type="password" id="current-password-input" placeholder="••••••••" dir="ltr">
-        <button class="toggle-eye" onclick="togglePasswordVis('current-password-input', this)" type="button">👁</button>
+        <button class="toggle-eye" onclick="togglePasswordVis('current-password-input', this)" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
       </div>
     </div>
     <div class="auth-field">
       <label>كلمة المرور الجديدة</label>
       <div class="password-wrapper">
         <input type="password" id="new-password-input" placeholder="8 أحرف على الأقل" dir="ltr">
-        <button class="toggle-eye" onclick="togglePasswordVis('new-password-input', this)" type="button">👁</button>
+        <button class="toggle-eye" onclick="togglePasswordVis('new-password-input', this)" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
       </div>
     </div>
     <div class="auth-field">
       <label>تأكيد كلمة المرور الجديدة</label>
       <div class="password-wrapper">
         <input type="password" id="confirm-new-password-input" placeholder="أعد الإدخال" dir="ltr">
-        <button class="toggle-eye" onclick="togglePasswordVis('confirm-new-password-input', this)" type="button">👁</button>
+        <button class="toggle-eye" onclick="togglePasswordVis('confirm-new-password-input', this)" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
       </div>
     </div>
     <div class="auth-error" id="change-pass-error"></div>
     <button class="auth-btn primary" id="change-pass-btn" onclick="handleChangePassword()">
       <span class="btn-text">تغيير كلمة المرور</span>
-      <span class="btn-loader" style="display:none">⏳</span>
+      <span class="btn-loader" style="display:none"><svg class="ic" aria-hidden="true"><use href="#ic-loader"/></svg></span>
     </button>
   </div>
 </div>
@@ -1139,6 +1136,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <!-- Auth System -->
+<script src="js/icons.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/script.js"></script>
 <script src="js/memorize.js"></script>
@@ -1157,7 +1155,7 @@
           <span class="tafsir-modal-badge" id="tm-badge">التفسير</span>
           <span class="tafsir-modal-ref" id="tm-ref"></span>
         </div>
-        <button class="tafsir-modal-close" onclick="closeTafsirModal()" aria-label="إغلاق">✕</button>
+        <button class="tafsir-modal-close" onclick="closeTafsirModal()" aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
       </div>
 
       <!-- Verse text -->
@@ -1221,9 +1219,9 @@
 
     <div class="fab-chat-messages" id="fab-chat-messages">
       <div class="fab-msg bot">
-        <div class="fab-msg-avatar bot">☾</div>
+        <div class="fab-msg-avatar bot"><svg class="ic" aria-hidden="true"><use href="#ic-crescent"/></svg></div>
         <div class="fab-msg-bubble">
-          السلام عليكم 🌙<br>
+          السلام عليكم <svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg><br>
           أنا مساعدك القرآني. اسألني عن أي آية أو موضوع في القرآن الكريم.
         </div>
       </div>
@@ -1718,12 +1716,12 @@ async function fabAskAI(question) {
   if (suggs) suggs.style.display = 'none';
 
   // User message
-  msgs.innerHTML += `<div class="fab-msg user"><div class="fab-msg-avatar user-av">👤</div><div class="fab-msg-bubble">${question}</div></div>`;
+  msgs.innerHTML += `<div class="fab-msg user"><div class="fab-msg-avatar user-av"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-user\"/></svg></div><div class="fab-msg-bubble">${question}</div></div>`;
   msgs.scrollTop = msgs.scrollHeight;
 
   // Typing indicator
   const typId = 'fab-typ-' + Date.now();
-  msgs.innerHTML += `<div class="fab-msg" id="${typId}"><div class="fab-msg-avatar bot">☾</div><div class="fab-msg-bubble"><div class="fab-typing"><span></span><span></span><span></span></div></div></div>`;
+  msgs.innerHTML += `<div class="fab-msg" id="${typId}"><div class="fab-msg-avatar bot"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-crescent\"/></svg></div><div class="fab-msg-bubble"><div class="fab-typing"><span></span><span></span><span></span></div></div></div>`;
   msgs.scrollTop = msgs.scrollHeight;
 
   try {
@@ -1735,11 +1733,11 @@ async function fabAskAI(question) {
     const data = await res.json();
     document.getElementById(typId)?.remove();
     const answer = (res.ok && data?.answer) ? data.answer : buildLocalAIAnswer(question);
-    msgs.innerHTML += `<div class="fab-msg"><div class="fab-msg-avatar bot">☾</div><div class="fab-msg-bubble">${answer.replace(/\n/g,'<br>')}</div></div>`;
+    msgs.innerHTML += `<div class="fab-msg"><div class="fab-msg-avatar bot"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-crescent\"/></svg></div><div class="fab-msg-bubble">${answer.replace(/\n/g,'<br>')}</div></div>`;
   } catch (e) {
     document.getElementById(typId)?.remove();
     const answer = buildLocalAIAnswer(question);
-    msgs.innerHTML += `<div class="fab-msg"><div class="fab-msg-avatar bot">☾</div><div class="fab-msg-bubble">${answer}</div></div>`;
+    msgs.innerHTML += `<div class="fab-msg"><div class="fab-msg-avatar bot"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-crescent\"/></svg></div><div class="fab-msg-bubble">${answer}</div></div>`;
   }
   msgs.scrollTop = msgs.scrollHeight;
 }
@@ -1762,7 +1760,7 @@ async function fabAskAI(question) {
     var grid = $('radio-station-grid'); if(!grid) return;
     grid.innerHTML = STATIONS.map(function(s,i){
       return '<button type="button" class="radio-station-card '+(i===state.idx?'active':'')+'" data-i="'+i+'">' +
-               '<div class="rsc-icon">📻</div>' +
+               '<div class="rsc-icon"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-radio\"/></svg></div>' +
                '<div class="rsc-text"><div class="rsc-name">'+s.name+'</div><div class="rsc-sub">'+s.sub+'</div></div>' +
              '</button>';
     }).join('');
@@ -1775,7 +1773,7 @@ async function fabAskAI(question) {
     var s = STATIONS[state.idx];
     var name = $('radio-station-name'); if(name) name.textContent = s.name;
     var sub  = $('radio-station-sub');  if(sub)  sub.textContent  = s.sub;
-    var icon = $('radio-toggle-icon');  if(icon) icon.textContent = state.playing ? '⏸' : '▶';
+    var icon = $('radio-toggle-icon');  if(icon) icon.innerHTML = state.playing ? ico('pause') : ico('play');
     var live = $('radio-live-text');    if(live) live.textContent = state.playing ? 'مباشر الآن' : 'غير متصل';
     var badge= $('radio-live-badge');   if(badge) badge.classList.toggle('on', state.playing);
     var cover= $('radio-cover-inner');  if(cover) cover.classList.toggle('spinning', state.playing);
@@ -1816,10 +1814,10 @@ async function fabAskAI(question) {
     setStatus('جارٍ الاتصال بالبث المباشر...');
     var p = a.play();
     if(p && p.then){
-      p.then(function(){ state.playing=true; setStatus('🔴 مباشر — ' + STATIONS[state.idx].name); updateUI(); })
+      p.then(function(){ state.playing=true; setStatus('<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-dot\"/></svg> مباشر — ' + STATIONS[state.idx].name); updateUI(); })
        .catch(function(){ state.playing=false; setStatus('تعذّر تشغيل البث. تحقق من الاتصال بالإنترنت ثم حاول مجدداً.'); updateUI(); });
     } else {
-      state.playing = true; setStatus('🔴 مباشر'); updateUI();
+      state.playing = true; setStatus('<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-dot\"/></svg> مباشر'); updateUI();
     }
   };
 
@@ -1830,7 +1828,7 @@ async function fabAskAI(question) {
     state.lastVol = n || state.lastVol;
     state.muted = (n===0);
     var lab = $('radio-vol-value'); if(lab) lab.textContent = n + '%';
-    var mb = $('radio-mute-btn');   if(mb)  mb.textContent = n===0 ? '🔇' : (n<40 ? '🔉' : '🔊');
+    var mb = $('radio-mute-btn');   if(mb)  mb.innerHTML = n===0 ? ico('vol-x') : (n<40 ? ico('vol-1') : ico('vol-2'));
   };
 
   window.toggleRadioMute = function(){
@@ -1845,7 +1843,7 @@ async function fabAskAI(question) {
       renderStations();
       var a = $('radio-audio');
       if(a){
-        a.addEventListener('playing', function(){ state.playing=true; setStatus('🔴 مباشر — ' + STATIONS[state.idx].name); updateUI(); });
+        a.addEventListener('playing', function(){ state.playing=true; setStatus('<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-dot\"/></svg> مباشر — ' + STATIONS[state.idx].name); updateUI(); });
         a.addEventListener('pause',   function(){ state.playing=false; updateUI(); });
         a.addEventListener('error',   function(){ state.playing=false; setStatus('حدث خطأ في البث. جرّب محطة أخرى.'); updateUI(); });
         a.addEventListener('waiting', function(){ setStatus('جارٍ التحميل...'); });
