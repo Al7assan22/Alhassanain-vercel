@@ -8,9 +8,11 @@
  *    and this SW's fetch handler caches each response.
  * ========================================================= */
 
-const SW_VERSION   = 'v9';
+const SW_VERSION   = 'v10';
 const SHELL_CACHE   = `hassanain-shell-${SW_VERSION}`;
-const PAGES_CACHE    = `hassanain-mushaf-pages-${SW_VERSION}`;
+// Pages cache keeps its old name on purpose: pages users already downloaded for
+// offline reading stay available after this update.
+const PAGES_CACHE    = 'hassanain-mushaf-pages-v9';
 
 const APP_SHELL = [
   '/',
@@ -66,6 +68,24 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+
+  // ---- 0) Printed-mushaf pages + fonts (quran-qcf4 on jsDelivr): cache-first ----
+  if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.indexOf('/npm/quran-qcf4@') === 0) {
+    event.respondWith(
+      caches.open(PAGES_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        try {
+          const res = await fetch(req);
+          if (res && res.ok) cache.put(req, res.clone());
+          return res;
+        } catch (e) {
+          return new Response('', { status: 504 });
+        }
+      })
+    );
+    return;
+  }
 
   // ---- 1) Mushaf page text from api.quran.com: cache-first, refresh in bg ----
   if (url.hostname === MUSHAF_API_HOST) {
