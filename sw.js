@@ -8,7 +8,7 @@
  *    and this SW's fetch handler caches each response.
  * ========================================================= */
 
-const SW_VERSION   = 'v6';
+const SW_VERSION   = 'v9';
 const SHELL_CACHE   = `hassanain-shell-${SW_VERSION}`;
 const PAGES_CACHE    = `hassanain-mushaf-pages-${SW_VERSION}`;
 
@@ -21,6 +21,11 @@ const APP_SHELL = [
   '/css/memorize.css',
   '/css/features.css',
   '/css/pages.css',
+  '/css/mushaf.css',
+  '/css/icons.css',
+  '/css/nav.css',
+  '/css/splash.css',
+  '/js/icons.js',
   '/js/auth.js',
   '/js/script.js',
   '/js/memorize.js',
