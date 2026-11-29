@@ -8,7 +8,7 @@
  *    and this SW's fetch handler caches each response.
  * ========================================================= */
 
-const SW_VERSION   = 'v11';
+const SW_VERSION   = 'v10';
 const SHELL_CACHE   = `hassanain-shell-${SW_VERSION}`;
 // Pages cache keeps its old name on purpose: pages users already downloaded for
 // offline reading stay available after this update.
@@ -26,6 +26,7 @@ const APP_SHELL = [
   '/css/mushaf.css',
   '/css/icons.css',
   '/css/nav.css',
+  '/css/splash.css',
   '/js/icons.js',
   '/js/auth.js',
   '/js/script.js',
@@ -35,9 +36,6 @@ const APP_SHELL = [
   '/assets/favicon.ico',
   '/assets/favicon-32x32.png',
   '/assets/apple-touch-icon.png',
-  '/assets/icon-192.png',
-  '/assets/icon-512.png',
-  '/assets/icon-maskable-512.png',
 ];
 
 // Requests to this host are individual Mushaf pages — cache them forever
