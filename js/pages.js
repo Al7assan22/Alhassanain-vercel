@@ -16,7 +16,7 @@
      ================================================================= */
   const EV = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
   const NAME = { Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' };
-  const ICON = { Fajr: '🌙', Sunrise: '🌅', Dhuhr: '☀️', Asr: '🌤️', Maghrib: '🌇', Isha: '🌃' };
+  const ICON = { Fajr: '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-moon\"/></svg>', Sunrise: '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-sunrise\"/></svg>', Dhuhr: '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-sun\"/></svg>', Asr: '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-cloud-sun\"/></svg>', Maghrib: '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-sunset\"/></svg>', Isha: '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-moon\"/></svg>' };
 
   // طرق الحساب (أرقام Aladhan) + معاملات الحساب المحلي الاحتياطي
   const METHODS = {
@@ -217,7 +217,7 @@
     const curK = ni > 0 ? ev[ni - 1].k : (idx > 0 ? 'Isha' : null);
     const p = partsIn(tz, now), wd = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
     $('pg-prayer-sub').textContent = `${DAYS[wd]} ${AR(p.day)} ${MONTHS[p.month - 1]} ${AR(p.year)}` + (day.hijri ? ` — ${day.hijri}` : '');
-    $('pg-prayer-city').textContent = '📍 ' + (P.city || 'موقعك');
+    $('pg-prayer-city').textContent = (P.city || 'موقعك');
 
     $('pg-times').innerHTML = EV.map((k, i) => {
       const isNext = i === ni, isPast = ev[i].t <= now && !isNext, isNow = k === curK && !isNext && k !== 'Sunrise';
@@ -274,7 +274,7 @@
   function azHeaderUpdate(type) {
     const items = AZKAR[type] || [], pr = progOf(type);
     const done = items.filter((it, i) => (pr[i] || 0) >= targetOf(it)).length;
-    $('pg-az-lbl').textContent = done === items.length && items.length ? '✅ أتممت جميع الأذكار' : `${AR(done)} / ${AR(items.length)} أذكار`;
+    $('pg-az-lbl').textContent = done === items.length && items.length ? 'أتممت جميع الأذكار' : `${AR(done)} / ${AR(items.length)} أذكار`;
     $('pg-az-bar').style.width = (items.length ? done / items.length * 100 : 0) + '%';
     const g = $('pg-az-done'); if (g) g.style.display = done === items.length && items.length ? 'block' : 'none';
   }
@@ -289,15 +289,15 @@
       return `<article class="zk ${done ? 'done' : ''}" id="zk-${i}">
         <div class="zk-top"><span class="zk-idx">${AR(i + 1)}</span><span class="zk-rep">${it.n}</span></div>
         <div class="zk-text" onclick="azkarClick(${i},'${type}')">${it.text}</div>
-        ${it.benefit ? `<div class="zk-benefit">💡 ${it.benefit}</div>` : ''}
+        ${it.benefit ? `<div class="zk-benefit"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-bulb\"/></svg> ${it.benefit}</div>` : ''}
         <div class="zk-foot">
-          <div class="zk-side"><small id="zs-${i}">${done ? '✓ مكتمل' : 'اضغط للعدّ'}</small><button class="pg-btn sm" onclick="azkarReset(${i},'${type}')">↺ إعادة</button></div>
+          <div class="zk-side"><small id="zs-${i}">${done ? '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-check\"/></svg> مكتمل' : 'اضغط للعدّ'}</small><button class="pg-btn sm" onclick="azkarReset(${i},'${type}')"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-refresh\"/></svg> إعادة</button></div>
           <button class="zk-tap" onclick="azkarClick(${i},'${type}')" aria-label="عدّ">
             <svg viewBox="0 0 70 70"><circle class="trk" cx="35" cy="35" r="30"/><circle class="bar" id="zr-${i}" cx="35" cy="35" r="30" stroke-dasharray="${C_AZ}" stroke-dashoffset="${C_AZ * (1 - c / t)}"/></svg>
             <b id="zc-${i}">${AR(c)}</b>
           </button>
         </div></article>`;
-    }).join('') + `<div class="pg-done-banner" id="pg-az-done" style="display:none">🌟 ما شاء الله، أتممت أذكار ${type === 'morning' ? 'الصباح' : 'المساء'} — تقبّل الله منك</div>`;
+    }).join('') + `<div class="pg-done-banner" id="pg-az-done" style="display:none"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-sparkles\"/></svg> ما شاء الله، أتممت أذكار ${type === 'morning' ? 'الصباح' : 'المساء'} — تقبّل الله منك</div>`;
     azHeaderUpdate(type);
   };
   window.azkarClick = function (i, type) {
@@ -307,7 +307,7 @@
     $('zc-' + i).textContent = AR(pr[i]); $('zr-' + i).style.strokeDashoffset = C_AZ * (1 - pr[i] / t);
     if (navigator.vibrate) navigator.vibrate(12);
     if (pr[i] >= t) {
-      const card = $('zk-' + i); card.classList.add('done'); $('zs-' + i).textContent = '✓ مكتمل';
+      const card = $('zk-' + i); card.classList.add('done'); $('zs-' + i).textContent = 'مكتمل';
       const nxt = items.findIndex((it, j) => j > i && (pr[j] || 0) < targetOf(it));
       if (nxt >= 0) setTimeout(() => $('zk-' + nxt).scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
     }
@@ -316,7 +316,7 @@
   window.azkarReset = function (i, type) { const pr = progOf(type); delete pr[i]; ls.set(`azkar_prog_${type}`, pr); renderAzkar(type); };
   window.mshfAzkarResetAll = function () {
     ['morning', 'evening'].forEach(t => { try { localStorage.removeItem(`azkar_prog_${t}`); } catch (e) {} });
-    renderAzkar(state.azkarType || 'morning'); if (typeof showToast === 'function') showToast('🔄 تم إعادة جميع الأذكار');
+    renderAzkar(state.azkarType || 'morning'); if (typeof showToast === 'function') showToast('تم إعادة جميع الأذكار');
   };
 
   /* =================================================================
@@ -334,19 +334,19 @@
       <article class="du"><div class="du-top">
         <span class="du-ref"><i>${AR(i + 1)}</i>${d.ref}</span>
         <div class="du-actions">
-          <button class="${D.fav.has(i) ? 'on' : ''}" onclick="duaFav(${i})" aria-label="مفضلة">${D.fav.has(i) ? '★' : '☆'}</button>
+          <button class="${D.fav.has(i) ? 'on' : ''}" onclick="duaFav(${i})" aria-label="مفضلة">${D.fav.has(i) ? ico('star-fill') : ico('star')}</button>
           <button onclick="duaCopy(${i})" aria-label="نسخ">⧉</button>
-          <button onclick="duaShare(${i})" aria-label="مشاركة">↗</button>
+          <button onclick="duaShare(${i})" aria-label="مشاركة">${ico('share-arrow')}</button>
         </div></div>
-        <div class="du-text">${d.text}</div><div class="du-who">🕊️ ${d.who}</div></article>`).join('')
-      : `<div class="pg-state" style="grid-column:1/-1">${D.onlyFav ? 'لم تضف أي دعاء للمفضلة بعد ☆' : 'لا توجد نتائج مطابقة'}</div>`;
+        <div class="du-text">${d.text}</div><div class="du-who"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-user\"/></svg> ${d.who}</div></article>`).join('')
+      : `<div class="pg-state" style="grid-column:1/-1">${D.onlyFav ? 'لم تضف أي دعاء للمفضلة بعد <svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-star\"/></svg>' : 'لا توجد نتائج مطابقة'}</div>`;
   }
   window.renderQuranDuas = function () { if (!D.ready) D.ready = true; duasDraw(); };
   window.duaSearch = v => { D.q = v; duasDraw(); };
   window.duaOnlyFav = el => { D.onlyFav = !D.onlyFav; el.classList.toggle('active', D.onlyFav); duasDraw(); };
   window.duaFav = i => { D.fav.has(i) ? D.fav.delete(i) : D.fav.add(i); favSave(); duasDraw(); };
   const duaStr = i => `${QURAN_DUAS[i].text}\n— ${QURAN_DUAS[i].ref}\n\nمنصة الحَسَنَيْن`;
-  window.duaCopy = i => { (navigator.clipboard ? navigator.clipboard.writeText(duaStr(i)) : Promise.reject()).then(() => showToast('تم نسخ الدعاء ✓')).catch(() => showToast('تعذّر النسخ')); };
+  window.duaCopy = i => { (navigator.clipboard ? navigator.clipboard.writeText(duaStr(i)) : Promise.reject()).then(() => showToast('تم نسخ الدعاء')).catch(() => showToast('تعذّر النسخ')); };
   window.duaShare = i => { if (navigator.share) navigator.share({ text: duaStr(i) }).catch(() => {}); else duaCopy(i); };
 
   /* =================================================================
@@ -389,7 +389,7 @@
           <g id="qb-qibla">
             <line x1="0" y1="-18" x2="0" y2="-112" class="qb-needle"/>
             <circle cy="-136" r="25" class="qb-kb-bg"/>
-            <text y="-135" class="qb-kb" text-anchor="middle" dominant-baseline="central">🕋</text>
+            <use class="qb-kb" href="#ic-kaaba" x="-15" y="-150" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
         </g>
         <path d="M0 -204 L11 -186 L-11 -186 Z" class="qb-ptr"/>
@@ -415,7 +415,7 @@
       const d = diff180(Q.bearing - Q.shown), ad = Math.abs(d), ok = ad <= 3;
       $('qb-ring').classList.toggle('ok', ok);
       $('qb-turn').className = 'qb-turn' + (ok ? ' ok' : '');
-      $('qb-turn').textContent = ok ? '✓ أنت تواجه القبلة' : `${d > 0 ? 'لف يمينًا ↻' : 'لف يسارًا ↺'} ${AR(Math.round(ad))}°`;
+      $('qb-turn').textContent = ok ? 'أنت تواجه القبلة' : `${d > 0 ? 'لف يمينًا' : 'لف يسارًا'} ${AR(Math.round(ad))}°`;
       if (ok && !Q.aligned && navigator.vibrate) navigator.vibrate([30, 40, 30]);
       Q.aligned = ok;
     }
@@ -437,7 +437,7 @@
     $('qb-angle').textContent = `${AR(Math.round(Q.bearing))}° ${DIRS[Math.round(Q.bearing / 45) % 8]}`;
     $('qb-dist').textContent = AR(Math.round(qDistance(Q.lat, Q.lng)).toLocaleString('en-US')) + ' كم';
     $('qb-acc').textContent = Q.acc ? `±${AR(Math.round(Q.acc))} م` : '—';
-    $('qb-city').textContent = '📍 ' + (Q.city || 'موقعك الحالي');
+    $('qb-city').textContent = (Q.city || 'موقعك الحالي');
     qRender();
   }
   function qSave() { ls.set('qibla_pos_v2', { lat: Q.lat, lng: Q.lng, city: Q.city }); }
@@ -462,7 +462,7 @@
     let h = heading(e); if (h == null || isNaN(h)) return;
     const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
     Q.target = mod360(h + ang);
-    if (!Q.compass) { Q.compass = true; $('qb-compass-btn').textContent = '🧭 البوصلة تعمل ✓'; qStatus('حرّك الهاتف حتى يستقر السهم الذهبي أعلى القرص على الكعبة 🕋'); }
+    if (!Q.compass) { Q.compass = true; $('qb-compass-btn').textContent = 'البوصلة تعمل'; qStatus('حرّك الهاتف حتى يستقر السهم الذهبي أعلى القرص على الكعبة'); }
   }
   function startCompass() {
     stopCompass();
@@ -486,10 +486,10 @@
     qStatus('جارٍ تحديد موقعك بدقة...');
     navigator.geolocation.getCurrentPosition(async pos => {
       Q.lat = pos.coords.latitude; Q.lng = pos.coords.longitude; Q.acc = pos.coords.accuracy; Q.city = '';
-      qUpdateInfo(); qSave(); qStatus('تم تحديد الموقع ✓');
+      qUpdateInfo(); qSave(); qStatus('تم تحديد الموقع');
       const g = await reverse(Q.lat, Q.lng); Q.city = g.city; qUpdateInfo(); qSave();
       if (typeof DeviceOrientationEvent === 'undefined' || typeof DeviceOrientationEvent.requestPermission !== 'function') startCompass();
-      else qStatus('تم تحديد الموقع ✓ — اضغط «تفعيل البوصلة» للسماح بالوصول للمستشعر.');
+      else qStatus('تم تحديد الموقع — اضغط «تفعيل البوصلة» للسماح بالوصول للمستشعر.');
     }, err => qStatus(err.code === 1 ? 'تم رفض إذن الموقع. فعّله من إعدادات المتصفح أو ابحث عن مدينتك.' : 'تعذّر تحديد الموقع، جرّب مرة أخرى أو ابحث عن مدينتك.'),
     { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
   };
@@ -497,7 +497,7 @@
     const q = $('qb-city-q').value.trim(); if (!q) return;
     qStatus('جارٍ البحث...');
     try { const c = await searchCity(q); if (!c) { qStatus('لم يتم العثور على المدينة.'); return; }
-      Object.assign(Q, { lat: c.lat, lng: c.lng, city: c.city, acc: null }); qUpdateInfo(); qSave(); qStatus('تم ضبط الموقع على ' + c.city + ' ✓'); }
+      Object.assign(Q, { lat: c.lat, lng: c.lng, city: c.city, acc: null }); qUpdateInfo(); qSave(); qStatus('تم ضبط الموقع على ' + c.city); }
     catch (e) { qStatus('تعذّر البحث، تحقّق من الاتصال.'); }
   };
   window.initQibla = function () {
