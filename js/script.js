@@ -972,6 +972,7 @@ async function mshfFetchQcf4(p){
   const d = await r.json();
   if(!d || !Array.isArray(d.lines) || !d.lines.length) throw new Error('qcf4 empty');
   const fontNames = [...new Set(d.lines.flatMap(l => l.words.map(w => w.font)))];
+  if(d.lines.some(l => l.words[0] && l.words[0].type === 'bismillah') && !fontNames.includes('QCF4_Hafs_01')) fontNames.push('QCF4_Hafs_01');
   const oks = await Promise.all(fontNames.map(mshfLoadQcf4Font));
   if(!oks.every(Boolean)) throw new Error('qcf4 font');
   // verse list for audio / page-play (same shape the rest of the app uses)
@@ -1295,6 +1296,9 @@ function mshfRenderPageHTML(box, data){
 // Size the sheet to the stage and pick the largest font where the widest
 // line still fits the page width. Lines are then justified edge-to-edge.
 
+// "بسم الله الرحمن الرحيم" = the 4 plain word glyphs of 1:1 (font QCF4_Hafs_01)
+const MSHF_BISM_CODES = [61696, 61697, 61698, 61699];
+
 function mshfRenderQcf4(lines, d){
   const n = d.page <= 2 ? 8 : 15;
   lines.classList.add('qcf');
@@ -1306,8 +1310,16 @@ function mshfRenderQcf4(lines, d){
     const row = document.createElement('div');
     if(!l){ lines.appendChild(row); continue; }
     const first = l.words[0] || {};
-    if(first.type === 'surah_header' || first.type === 'bismillah'){
-      row.className = 'mshf-q-' + (first.type === 'surah_header' ? 'head' : 'bism');
+    if(first.type === 'bismillah'){
+      row.className = 'mshf-q-bism';
+      MSHF_BISM_CODES.forEach(c => {
+        const g = document.createElement('span');
+        g.textContent = String.fromCharCode(c);
+        g.style.fontFamily = '"QCF4_Hafs_01"';
+        row.appendChild(g);
+      });
+    } else if(first.type === 'surah_header'){
+      row.className = 'mshf-q-head';
       const g = document.createElement('span');
       g.textContent = first.char;
       g.style.fontFamily = `"${first.font}"`;
@@ -1344,26 +1356,28 @@ function mshfFitQcf(lines){
   const rowH = linesH / n;
   const REF = 100;
   lines.style.fontSize = REF + 'px';
-  wordRows.forEach(r => { r.classList.remove('short'); r.classList.add('measure'); });
+  const fewLines = n <= 8;   // pages 1–2: centred lines with a modest gap (not stretched edge to edge)
+  wordRows.forEach(r => { r.classList.remove('short'); r.classList.add('measure'); r.style.gap = fewLines ? '.4em' : ''; });
   const nat = wordRows.map(r => r.getBoundingClientRect().width);
   wordRows.forEach(r => r.classList.remove('measure'));
   const maxNat = Math.max(0, ...nat);
   if(!maxNat) return;
-  const F = Math.min(REF * linesW / maxNat * 0.94, rowH / 1.25);   // ~6% slack → visible gaps between words
+  const F = Math.min(REF * linesW / maxNat * (fewLines ? 0.97 : 0.94), rowH / 1.25);   // slack → visible gaps between words
   lines.style.fontSize = F + 'px';
-  const fewLines = n <= 8;
-  wordRows.forEach((r, i) => r.classList.toggle('short', !fewLines && (nat[i] * F / REF) < linesW * 0.74));
-  // single-glyph rows (banner / bismillah): fit width, never taller than the slot
-  rows.filter(r => r.classList.contains('mshf-q-head') || r.classList.contains('mshf-q-bism')).forEach(r => {
+  wordRows.forEach((r, i) => r.classList.toggle('short', fewLines || (nat[i] * F / REF) < linesW * 0.74));
+  // bismillah row: same size as the text; surah banner: one glyph scaled to fit its frame
+  rows.filter(r => r.classList.contains('mshf-q-bism')).forEach(r => { r.style.fontSize = (F * 1.08) + 'px'; });
+  rows.filter(r => r.classList.contains('mshf-q-head')).forEach(r => {
     const g = r.firstChild; if(!g) return;
     g.style.fontSize = REF + 'px';
     const w = g.getBoundingClientRect().width || 1;
-    const isHead = r.classList.contains('mshf-q-head');
-    let fs = REF * linesW * (isHead ? 0.8 : 1) / w;
-    fs = Math.min(fs, isHead ? Math.min(rowH * 0.7, F * 1.25) : F);
+    let fs = Math.min(REF * linesW * 0.8 / w, rowH * 0.58, F * 1.2);
     g.style.fontSize = fs + 'px';
+    const w2 = g.getBoundingClientRect().width;            // guard: never wider than the frame
+    if(w2 > linesW * 0.82){ fs *= (linesW * 0.82) / w2; g.style.fontSize = fs + 'px'; }
   });
 }
+
 let _mshfFitRaf = 0;
 function mshfFit(){
   cancelAnimationFrame(_mshfFitRaf);
