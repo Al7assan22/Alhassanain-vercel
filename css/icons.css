@@ -1,0 +1,10 @@
+/* أيقونات SVG الخطية — بتاخد حجمها ولونها من النص اللي حواليها */
+.ic {
+  width: 1em; height: 1em; flex: none;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  vertical-align: -0.14em; pointer-events: none;
+}
+button .ic, .pg-btn .ic, .memo-tool-btn .ic { vertical-align: -0.16em; }
+.ic-spin, .btn-loader .ic { animation: icSpin 0.9s linear infinite; }
+@keyframes icSpin { to { transform: rotate(360deg); } }

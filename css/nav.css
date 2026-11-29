@@ -1,0 +1,55 @@
+/* =====================================================================
+ * التنقل الحديث — شريط تبويبات مسطّح (ديسكتوب) + قائمة جانبية مرتبة (موبايل)
+ * بيتحمّل بعد style.css عشان يغلب على القواعد القديمة.
+ * ===================================================================== */
+
+/* ---------- ديسكتوب: نفس الشريط الأصلي، بأسهم تمرير أحدث ---------- */
+@media (min-width: 901px) {
+  nav#main-nav .nav-scroll-wrap {
+    scrollbar-width: none; padding: 0 6px;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+            mask-image: linear-gradient(to left, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  }
+  nav#main-nav .nav-scroll-wrap::-webkit-scrollbar { display: none; }
+
+  nav#main-nav .nav-scroll-arrow {
+    width: 32px; height: 32px; border-radius: 50%; padding: 0; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid var(--border);
+    color: var(--text-secondary); font-size: 0;
+    transition: background .18s, color .18s, border-color .18s, opacity .18s, transform .12s;
+  }
+  nav#main-nav .nav-scroll-arrow .ic { width: 16px; height: 16px; stroke-width: 2.1; }
+  nav#main-nav .nav-scroll-arrow:hover {
+    background: rgba(201, 168, 76, .14); color: var(--gold); border-color: rgba(201, 168, 76, .45);
+  }
+  nav#main-nav .nav-scroll-arrow:active { transform: scale(.92); }
+  nav#main-nav .nav-scroll-arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  nav#main-nav .nav-scroll-arrow.is-off { opacity: .25; pointer-events: none; }
+  nav#main-nav .nav-scroll-arrow.is-gone { display: none; }
+}
+
+/* ---------- موبايل: القائمة الجانبية ---------- */
+@media (max-width: 900px) {
+  nav#main-nav .nav-scroll-arrow { display: none !important; }
+  nav#main-nav .nav-scroll-wrap { display: flex; flex-direction: column; gap: 2px; padding: 6px 10px; overflow: visible; }
+  nav#main-nav .nav-btn {
+    margin: 0; padding: 8px 10px; gap: 14px; width: 100%;
+    border: 0; border-radius: 14px; background: none; box-shadow: none;
+    font-size: 14.5px; font-weight: 700; color: var(--text-secondary);
+  }
+  nav#main-nav .nav-btn .nav-ico {
+    width: 38px !important; height: 38px !important; padding: 9px; box-sizing: border-box; flex: none;
+    border-radius: 11px; background: rgba(201, 168, 76, .10); color: var(--gold); opacity: 1;
+    stroke-width: 1.7;
+  }
+  nav#main-nav .nav-btn:hover { background: rgba(201, 168, 76, .06); }
+  nav#main-nav .nav-btn.active,
+  [data-theme="light"] nav#main-nav .nav-btn.active {
+    background: rgba(201, 168, 76, .12) !important; color: var(--gold) !important;
+    border: 0 !important; box-shadow: none !important; text-shadow: none !important;
+  }
+  nav#main-nav .nav-btn.active .nav-ico { background: var(--gold); color: #1a1408 !important; stroke: currentColor !important; }
+  [data-theme="light"] nav#main-nav .nav-btn.active .nav-ico { color: #fff !important; }
+}

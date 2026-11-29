@@ -1,0 +1,118 @@
+/* =====================================================================
+ * شاشة البداية (Splash) — تصميم هادئ وحديث
+ * ===================================================================== */
+#splash-screen {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: max(28px, env(safe-area-inset-top)) 24px max(34px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  background:
+    radial-gradient(60% 45% at 50% 38%, rgba(201, 168, 76, .14), transparent 70%),
+    radial-gradient(70% 50% at 50% 110%, rgba(34, 197, 176, .10), transparent 70%),
+    linear-gradient(180deg, #070b14 0%, #0a1020 55%, #070b14 100%);
+  transition: opacity .7s ease, visibility .7s ease;
+}
+#splash-screen.hide { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+/* شبكة نقاط خافتة جدًا */
+#splash-screen .sp-pattern {
+  position: absolute; inset: 0; pointer-events: none; opacity: .9;
+  background-image: radial-gradient(circle, rgba(201, 168, 76, .16) 1px, transparent 1.4px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 42%, #000 0%, transparent 100%);
+          mask-image: radial-gradient(ellipse 60% 50% at 50% 42%, #000 0%, transparent 100%);
+  animation: spFade 1.4s ease both;
+}
+
+#splash-screen .sp-center {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0; position: relative;
+}
+
+/* العلامة */
+#splash-screen .sp-mark-wrap {
+  position: relative; width: 168px; height: 168px;
+  display: grid; place-items: center;
+  animation: spPop .9s cubic-bezier(.2, .8, .2, 1) both;
+}
+#splash-screen .sp-ring {
+  position: absolute; inset: -34px; width: calc(100% + 68px); height: calc(100% + 68px);
+  color: #c9a84c;
+}
+#splash-screen .sp-arc {
+  color: #e8c97a; transform-box: fill-box; transform-origin: center;
+  animation: spSpin 2.4s cubic-bezier(.5, .1, .3, .9) infinite;
+}
+#splash-screen .sp-mark {
+  position: relative; width: 104px; height: 104px; border-radius: 30px;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, #f1d98f 0%, #d4b25a 48%, #a98427 100%);
+  color: #16110a; font-size: 54px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    inset 0 -2px 0 rgba(0, 0, 0, .12),
+    0 0 0 1px rgba(255, 220, 130, .35),
+    0 22px 60px -14px rgba(201, 168, 76, .55);
+}
+#splash-screen .sp-mark::after {
+  content: ""; position: absolute; inset: 7px; border-radius: 24px;
+  border: 1px solid rgba(22, 17, 10, .22); pointer-events: none;
+}
+#splash-screen .sp-mark .ic { width: 1em; height: 1em; transform: translateX(-2px); }
+
+#splash-screen .sp-title {
+  margin-top: 44px;
+  font-family: 'Cairo', sans-serif; font-weight: 800; font-size: clamp(38px, 9vw, 52px);
+  line-height: 1.1; letter-spacing: 0; color: #f0dca0;
+  animation: spUp .8s ease .25s both;
+}
+#splash-screen .sp-sub {
+  margin-top: 10px;
+  font-family: 'Cairo', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .06em;
+  color: rgba(171, 178, 190, .8);
+  animation: spUp .8s ease .4s both;
+}
+#splash-screen .sp-sub::before, #splash-screen .sp-sub::after {
+  content: ""; display: inline-block; width: 22px; height: 1px; vertical-align: middle;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, .7)); margin: 0 12px;
+}
+#splash-screen .sp-sub::after { transform: scaleX(-1); }
+
+/* الأسفل: الآية + شريط التقدم */
+#splash-screen .sp-foot {
+  width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 22px;
+  position: relative;
+}
+#splash-screen .sp-ayah {
+  font-family: 'Amiri Quran', 'Amiri', serif; font-size: 19px; line-height: 1.9; text-align: center;
+  color: rgba(214, 186, 112, .78);
+  animation: spUp .9s ease .7s both;
+}
+#splash-screen .sp-bar {
+  width: 132px; height: 3px; border-radius: 3px; overflow: hidden;
+  background: rgba(255, 255, 255, .08);
+  animation: spFade .6s ease .6s both;
+}
+#splash-screen .sp-bar i {
+  display: block; height: 100%; width: 100%; border-radius: 3px; transform-origin: right center;
+  background: linear-gradient(270deg, #e8c97a, #c9a84c 60%, #22c5b0);
+  animation: spLoad 2.5s cubic-bezier(.4, .1, .2, 1) .5s both;
+}
+
+@keyframes spPop  { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+@keyframes spUp   { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes spFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spSpin { to { transform: rotate(360deg); } }
+@keyframes spLoad { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (max-width: 520px) {
+  #splash-screen .sp-mark-wrap { width: 140px; height: 140px; }
+  #splash-screen .sp-mark { width: 92px; height: 92px; border-radius: 27px; font-size: 48px; }
+  #splash-screen .sp-ayah { font-size: 17px; }
+}
+@media (max-height: 520px) {
+  #splash-screen .sp-foot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #splash-screen .sp-arc { animation: none; }
+}
