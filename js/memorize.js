@@ -330,7 +330,7 @@
     } catch (e) {
       showToast && showToast('تعذّر تحميل الآيات، حاول مجدداً');
     } finally {
-      if (btn) { btn.disabled = false; btn.innerHTML = '🚀 ابدأ الحفظ'; }
+      if (btn) { btn.disabled = false; btn.innerHTML = '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-play\"/></svg> ابدأ الحفظ'; }
     }
   }
 
@@ -444,7 +444,7 @@
       M.playing = false;
       updatePlayBtn();
       renderVerses();
-      showToast && showToast('🎉 انتهت الجلسة');
+      showToast && showToast('انتهت الجلسة');
     }
   }
 
@@ -483,8 +483,8 @@
     const b = $('memo-play-btn');
     if (!b) return;
     b.innerHTML = M.playing
-      ? '⏸ إيقاف'
-      : '▶ تشغيل التلاوة';
+      ? '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-pause\"/></svg> إيقاف'
+      : '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-play\"/></svg> تشغيل التلاوة';
     b.classList.toggle('active', M.playing);
   }
 
@@ -493,7 +493,7 @@
     if (M.hidden) M.testMode = false;
     renderVerses();
     const b = $('memo-hide-btn');
-    if (b) { b.classList.toggle('active', M.hidden); b.innerHTML = M.hidden ? '👁 إظهار النص' : '🙈 إخفاء النص'; }
+    if (b) { b.classList.toggle('active', M.hidden); b.innerHTML = M.hidden ? '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-eye\"/></svg> إظهار النص' : '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-eye-off\"/></svg> إخفاء النص'; }
     const t = $('memo-test-btn');
     if (t) t.classList.remove('active');
   }
@@ -502,14 +502,14 @@
     if (M.testMode) M.hidden = false;
     renderVerses();
     const b = $('memo-test-btn');
-    if (b) { b.classList.toggle('active', M.testMode); b.innerHTML = M.testMode ? '✅ خروج من الاختبار' : '🧠 وضع الاختبار'; }
+    if (b) { b.classList.toggle('active', M.testMode); b.innerHTML = M.testMode ? '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-check-circle\"/></svg> خروج من الاختبار' : '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-brain\"/></svg> وضع الاختبار'; }
     const h = $('memo-hide-btn');
     if (h) h.classList.remove('active');
   }
   function toggleAutoRepeat() {
     M.autoRepeat = !M.autoRepeat;
     const b = $('memo-auto-btn');
-    if (b) { b.classList.toggle('active', M.autoRepeat); b.innerHTML = M.autoRepeat ? '🔁 إيقاف التكرار التلقائي' : '🔁 تكرار تلقائي'; }
+    if (b) { b.classList.toggle('active', M.autoRepeat); b.innerHTML = M.autoRepeat ? '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-repeat\"/></svg> إيقاف التكرار التلقائي' : '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-repeat\"/></svg> تكرار تلقائي'; }
     showToast && showToast(M.autoRepeat ? 'تم تفعيل التكرار التلقائي' : 'تم إيقاف التكرار التلقائي');
   }
 
@@ -522,7 +522,7 @@
     if (!rec.memorized.includes(v.numberInSurah)) {
       rec.memorized.push(v.numberInSurah);
       saveMemo();
-      showToast && showToast(`✅ تم حفظ الآية ${toAr(v.numberInSurah)}`);
+      showToast && showToast(`تم حفظ الآية ${toAr(v.numberInSurah)}`);
     } else {
       showToast && showToast('الآية محفوظة بالفعل');
     }
@@ -538,7 +538,7 @@
       }
     });
     saveMemo();
-    showToast && showToast(added ? `✅ تم حفظ ${toAr(added)} آية` : 'كلها محفوظة بالفعل');
+    showToast && showToast(added ? `تم حفظ ${toAr(added)} آية` : 'كلها محفوظة بالفعل');
     renderProgress();
   }
   function unmarkCurrent() {
@@ -576,7 +576,7 @@
     const wrap = $('memo-surah-list');
     if (wrap) {
       if (!list.length) {
-        wrap.innerHTML = '<div class="memo-empty-progress">📖 لم تبدأ الحفظ بعد. اختر سورة من الأعلى للبداية.</div>';
+        wrap.innerHTML = '<div class="memo-empty-progress"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-book\"/></svg> لم تبدأ الحفظ بعد. اختر سورة من الأعلى للبداية.</div>';
       } else {
         wrap.innerHTML = list.map(s => {
           const pct = (s.memorized.length / s.total) * 100;
@@ -619,7 +619,7 @@
         stopSession(true);
       }
     }, 1000);
-    showToast && showToast(`⏳ بدأت جلسة ${toAr(M.sessionMin)} دقيقة`);
+    showToast && showToast(`بدأت جلسة ${toAr(M.sessionMin)} دقيقة`);
     renderProgress();
   }
   function stopSession(finished) {
@@ -629,7 +629,7 @@
     M.sessionActive = false;
     saveMemo();
     updateTimerUI();
-    if (finished) showToast && showToast('🎉 انتهت الجلسة! بارك الله فيك');
+    if (finished) showToast && showToast('انتهت الجلسة! بارك الله فيك');
     else showToast && showToast('تم إيقاف الجلسة');
     renderProgress();
   }
