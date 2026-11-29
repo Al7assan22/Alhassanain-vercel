@@ -393,15 +393,23 @@
     if (btn) btn.disabled = true;
 
     const CONCURRENCY = 6;
+    // 604 page files + the 47 page fonts + the surah-banner font
+    const urls = [];
+    for (let p = 1; p <= MUSHAF_TOTAL_PAGES; p++) urls.push(MUSHAF_API(p));
+    if (typeof window.mshfQcf4FontUrl === 'function'){
+      for (let i = 1; i <= 47; i++) urls.push(window.mshfQcf4FontUrl('QCF4_Hafs_' + String(i).padStart(2, '0')));
+      urls.push(window.mshfQcf4FontUrl('QCF4_QBSML'));
+    }
+    const TOTAL = urls.length;
     let done = 0, failed = 0;
-    let nextPage = 1;
+    let next = 0;
 
     async function worker(){
       while (true){
-        const p = nextPage++;
-        if (p > MUSHAF_TOTAL_PAGES) return;
+        const i = next++;
+        if (i >= TOTAL) return;
         try {
-          const r = await fetch(MUSHAF_API(p));
+          const r = await fetch(urls[i]);
           if (!r.ok) throw new Error('http '+r.status);
           await r.blob(); // ensure body is consumed so SW finishes caching it
           done++;
@@ -409,7 +417,7 @@
           failed++;
         }
         if (btn && (done + failed) % 5 === 0){
-          lblEl.textContent = `جاري التنزيل... ${done + failed}/${MUSHAF_TOTAL_PAGES}`;
+          lblEl.textContent = `جاري التنزيل... ${done + failed}/${TOTAL}`;
         }
       }
     }
@@ -423,7 +431,7 @@
     offlineDownloadRunning = false;
     window.miniToast && miniToast(
       failed === 0
-        ? `<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-check-circle\"/></svg> اتحمّل المصحف كامل للأوفلاين (${done}/${MUSHAF_TOTAL_PAGES})`
+        ? `<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-check-circle\"/></svg> اتحمّل المصحف كامل للأوفلاين (${done}/${TOTAL})`
         : `<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-warning\"/></svg> اتحمّل ${done} صفحة، وفشل ${failed} — جرّب تاني وانت متصل`,
       3200
     );
