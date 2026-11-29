@@ -938,6 +938,54 @@ const mshfState = {
   animDir: null,
 };
 
+
+// ===== Printed-mushaf pages: QCF4 (Madinah mushaf 1441H) =====
+// Every page = real glyph lines (words, surah banner, bismillah, ayah markers) from the
+// quran-qcf4 package, served by jsDelivr. If it can't be reached we fall back to the
+// old text renderer below.
+const QCF4_VER = '1.1.0';
+const QCF4_CDN = `https://cdn.jsdelivr.net/npm/quran-qcf4@${QCF4_VER}`;
+function mshfQcf4PageUrl(p){ return `${QCF4_CDN}/pages/${String(p).padStart(3,'0')}.json`; }
+function mshfQcf4FontUrl(name){
+  return `${QCF4_CDN}/fonts-woff2/${name === 'QCF4_QBSML' ? name : name + '_W'}.woff2`;
+}
+const _qcf4Fonts = new Map();   // font name -> Promise<boolean>
+function mshfLoadQcf4Font(name){
+  if(!_qcf4Fonts.has(name)){
+    const job = (async () => {
+      if(!('FontFace' in window)) return false;
+      const ff = new FontFace(name, `url("${mshfQcf4FontUrl(name)}") format("woff2")`);
+      ff.display = 'block';
+      await ff.load();
+      document.fonts.add(ff);
+      return true;
+    })().catch(() => false);
+    const pr = Promise.race([job, new Promise(r => setTimeout(() => r(false), 12000))]);
+    _qcf4Fonts.set(name, pr);
+    pr.then(ok => { if(!ok) _qcf4Fonts.delete(name); });
+  }
+  return _qcf4Fonts.get(name);
+}
+async function mshfFetchQcf4(p){
+  const r = await fetch(mshfQcf4PageUrl(p));
+  if(!r.ok) throw new Error('qcf4 http ' + r.status);
+  const d = await r.json();
+  if(!d || !Array.isArray(d.lines) || !d.lines.length) throw new Error('qcf4 empty');
+  const fontNames = [...new Set(d.lines.flatMap(l => l.words.map(w => w.font)))];
+  const oks = await Promise.all(fontNames.map(mshfLoadQcf4Font));
+  if(!oks.every(Boolean)) throw new Error('qcf4 font');
+  // verse list for audio / page-play (same shape the rest of the app uses)
+  const seen = new Set(), verses = [];
+  d.lines.forEach(l => l.words.forEach(w => {
+    if(!w.verse_key || seen.has(w.verse_key)) return;
+    seen.add(w.verse_key);
+    const [sn, an] = w.verse_key.split(':').map(Number);
+    verses.push({ key: w.verse_key, surah: sn, ayah: an, text: '', juz: null, hizb: null, words: null });
+  }));
+  if(!verses.length) throw new Error('qcf4 no verses');
+  return { page: p, verses, qcf4: d };
+}
+
 function mshfPageToJuz(p){ for(let j=30;j>=1;j--) if(p>=MSHF_JUZ_PAGE[j]) return j; return 1; }
 function mshfPageToSurah(p){ for(let i=114;i>=1;i--) if(MSHF_SURAH_PAGE[i] && p>=MSHF_SURAH_PAGE[i]) return i; return 1; }
 
@@ -955,7 +1003,8 @@ function mshfPageUrl(p){
 function mshfLegacyPageUrl(p){
   return `https://api.quran.com/api/v4/verses/by_page/${p}?fields=text_uthmani,verse_key,chapter_id,page_number,juz_number,hizb_number&per_page=300`;
 }
-window.mshfPageUrl = mshfPageUrl;
+window.mshfPageUrl = mshfQcf4PageUrl;
+window.mshfQcf4FontUrl = mshfQcf4FontUrl;
 
 function mshfParsePage(p, data){
   const verses = (data.verses||[]).map(v=>({
@@ -979,6 +1028,11 @@ async function mshfFetchPage(p){
   if(_mshfPageCache.has(p)) return _mshfPageCache.get(p);
   if(_mshfPageInflight.has(p)) return _mshfPageInflight.get(p);
   const promise = (async () => {
+    try{
+      const q = await mshfFetchQcf4(p);
+      _mshfPageCache.set(p, q);
+      return q;
+    }catch(e){ /* CDN or font unreachable → old text renderer below */ }
     let data;
     try{
       const r = await fetch(mshfPageUrl(p));
@@ -1190,8 +1244,11 @@ function mshfRenderPageHTML(box, data){
     }
   };
 
-  const built = mshfBuildLines(data);
-  if(built){
+  const built = data.qcf4 ? null : mshfBuildLines(data);
+  if(data.qcf4){
+    sheet.classList.add('qcf');
+    mshfRenderQcf4(lines, data.qcf4);
+  } else if(built){
     built.forEach(({items})=>{
       const f = items[0];
       if(f && f.first && f.v.ayah === 1) addSurahHead(f.v.surah);
@@ -1231,11 +1288,82 @@ function mshfRenderPageHTML(box, data){
   sheet.appendChild(foot);
 
   box.appendChild(sheet);
+  const _stg = document.getElementById('mshf-stage'); if (_stg) _stg.scrollTop = 0;
   mshfFit();
 }
 
 // Size the sheet to the stage and pick the largest font where the widest
 // line still fits the page width. Lines are then justified edge-to-edge.
+
+function mshfRenderQcf4(lines, d){
+  const n = d.page <= 2 ? 8 : 15;
+  lines.classList.add('qcf');
+  lines.dataset.n = n;
+  lines.style.setProperty('--n', n);
+  const byLine = new Map(d.lines.map(l => [l.line, l]));
+  for(let i = 1; i <= n; i++){
+    const l = byLine.get(i);
+    const row = document.createElement('div');
+    if(!l){ lines.appendChild(row); continue; }
+    const first = l.words[0] || {};
+    if(first.type === 'surah_header' || first.type === 'bismillah'){
+      row.className = 'mshf-q-' + (first.type === 'surah_header' ? 'head' : 'bism');
+      const g = document.createElement('span');
+      g.textContent = first.char;
+      g.style.fontFamily = `"${first.font}"`;
+      row.appendChild(g);
+    } else {
+      row.className = 'mshf-line';
+      l.words.forEach(w => {
+        const el = document.createElement('span');
+        el.className = 'mshf-wd qw' + (w.type === 'end' ? ' qend' : '');
+        el.style.fontFamily = `"${w.font}"`;
+        el.textContent = w.char;
+        if(w.verse_key){
+          const [sn, an] = w.verse_key.split(':').map(Number);
+          el.classList.add('mshf-verse');
+          el.dataset.surah = sn; el.dataset.ayah = an; el.dataset.key = w.verse_key;
+          el.onclick = () => { try{ playVerseAudio(sn, an, 'mushaf'); }catch(e){} };
+        }
+        row.appendChild(el);
+      });
+    }
+    lines.appendChild(row);
+  }
+}
+
+// One font size for the whole page (the widest line exactly fills the width), lines
+// justified edge-to-edge like print, last short line of a surah centred. The surah
+// banner and bismillah are single glyphs scaled to fit their slot.
+function mshfFitQcf(lines){
+  const rows = [...lines.children];
+  const wordRows = rows.filter(r => r.classList.contains('mshf-line'));
+  const n = parseInt(lines.dataset.n, 10) || rows.length;
+  const linesW = lines.clientWidth, linesH = lines.clientHeight;
+  if(!linesW || !linesH) return;
+  const rowH = linesH / n;
+  const REF = 100;
+  lines.style.fontSize = REF + 'px';
+  wordRows.forEach(r => { r.classList.remove('short'); r.classList.add('measure'); });
+  const nat = wordRows.map(r => r.getBoundingClientRect().width);
+  wordRows.forEach(r => r.classList.remove('measure'));
+  const maxNat = Math.max(0, ...nat);
+  if(!maxNat) return;
+  const F = Math.min(REF * linesW / maxNat * 0.94, rowH / 1.25);   // ~6% slack → visible gaps between words
+  lines.style.fontSize = F + 'px';
+  const fewLines = n <= 8;
+  wordRows.forEach((r, i) => r.classList.toggle('short', !fewLines && (nat[i] * F / REF) < linesW * 0.74));
+  // single-glyph rows (banner / bismillah): fit width, never taller than the slot
+  rows.filter(r => r.classList.contains('mshf-q-head') || r.classList.contains('mshf-q-bism')).forEach(r => {
+    const g = r.firstChild; if(!g) return;
+    g.style.fontSize = REF + 'px';
+    const w = g.getBoundingClientRect().width || 1;
+    const isHead = r.classList.contains('mshf-q-head');
+    let fs = REF * linesW * (isHead ? 0.8 : 1) / w;
+    fs = Math.min(fs, isHead ? Math.min(rowH * 0.7, F * 1.25) : F);
+    g.style.fontSize = fs + 'px';
+  });
+}
 let _mshfFitRaf = 0;
 function mshfFit(){
   cancelAnimationFrame(_mshfFitRaf);
@@ -1250,11 +1378,20 @@ function mshfFitNow(){
   const availW = stage.clientWidth  - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const availH = stage.clientHeight - parseFloat(cs.paddingTop)  - parseFloat(cs.paddingBottom);
   if(availW < 50) return; // screen hidden
-  const RATIO = 0.70; // width / height of a Madinah-mushaf page
-  const minW = availW > 700 ? 400 : 350;   // on desktop prefer a readable size (stage scrolls if needed)
+  const isQ = sheet.classList.contains('qcf');
+  // QCF pages: a little taller than print so lines get air; and a bigger minimum size on desktop
+  const RATIO = isQ ? 0.62 : 0.70; // width / height of the page
+  const minW = isQ ? (availW > 900 ? 560 : (availW > 700 ? 460 : 350))
+                   : (availW > 900 ? 460 : (availW > 700 ? 400 : 350));   // on desktop prefer a readable size (stage scrolls if needed)
   const sheetW = Math.max(260, Math.min(availW, 680, Math.max(availH * RATIO, minW)));
   sheet.style.setProperty('--u', (sheetW/100) + 'px');
   sheet.style.width = sheetW + 'px';
+
+  if(sheet.classList.contains('qcf')){
+    sheet.style.height = (sheetW / RATIO) + 'px';
+    mshfFitQcf(lines);
+    return;
+  }
 
   if(sheet.classList.contains('flow')){
     sheet.style.height = '';
@@ -1270,7 +1407,7 @@ function mshfFitNow(){
   // 1) natural width of every line at a reference size
   const REF = 100;
   lines.style.fontSize = REF + 'px';
-  textRows.forEach(r => { r.classList.remove('short'); r.classList.add('measure'); });
+  textRows.forEach(r => { r.style.fontSize = ''; r.classList.remove('short'); r.classList.add('measure'); });
   const nat = textRows.map(r => r.getBoundingClientRect().width);
   textRows.forEach(r => r.classList.remove('measure'));
   const maxNat = Math.max(...nat);
@@ -1278,20 +1415,31 @@ function mshfFitNow(){
   const linesH = lines.clientHeight;
   if(!maxNat || !linesW) return;
 
-  // 2) font: limited by the widest line AND by the 15-row height budget
-  let units = 0;
-  rows.forEach(() => { units += 1.9; });
-  const sparse = rows.length < 12;
+  // 2) base font: a "typical" line fills the page; every line is then scaled a little
+  //    (about ±6%) so its words end up evenly spaced instead of being stretched apart.
+  const sparse = rows.length < 12;                       // pages 1–2 (and short pages)
+  const MIN_S = sparse ? 0.9 : 0.94, MAX_S = sparse ? 1.2 : 1.06, ROW_LH = 1.9;
   lines.classList.toggle('sparse', sparse);
-  const unitsForCap = Math.max(units, sparse ? 14 : 0);
-  let F = REF * linesW / maxNat;
-  F = Math.min(F, linesH / unitsForCap);
+  const sorted = [...nat].sort((x,y)=>x-y);
+  const median = sorted[Math.floor(sorted.length/2)];
+  let F = Math.min(REF * linesW / median, REF * linesW / (maxNat * MIN_S));
+  const scaleFor = (f, w) => Math.max(MIN_S, Math.min(MAX_S, linesW / (w * f / REF)));
+  const rowsCount = Math.max(rows.length, sparse ? 9 : 0);
+  for (let k = 0; k < 4; k++) {            // keep total height inside the page
+    let tot = 0;
+    textRows.forEach((r,i)=>{ tot += scaleFor(F, nat[i]); });
+    tot += (rowsCount - textRows.length);  // banner / bismillah rows
+    const need = F * tot * ROW_LH;
+    if (need > linesH) F *= linesH / need; else break;
+  }
   lines.style.fontSize = F + 'px';
 
-  // 3) short lines (end of a surah, etc.) are centred instead of stretched
+  // 3) apply per-line scale; short lines (end of a surah…) are centred, not stretched
   textRows.forEach((r,i)=>{
     const w = nat[i] * F / REF;
-    r.classList.toggle('short', w < linesW * 0.62);
+    const isShort = !sparse && w < linesW * 0.62;
+    r.classList.toggle('short', isShort);
+    r.style.fontSize = isShort ? '' : (scaleFor(F, nat[i])) + 'em';
   });
 }
 window.addEventListener('resize', ()=>{ if(document.getElementById('screen-original')?.classList.contains('active')) mshfFit(); });
