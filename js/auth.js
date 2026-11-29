@@ -197,7 +197,7 @@
     var inp = $(inputId); if (!inp) return;
     var show = inp.type === "password";
     inp.type = show ? "text" : "password";
-    btn.textContent = show ? "🙈" : "👁";
+    btn.innerHTML = show ? ico("eye-off") : ico("eye");
   };
 
   // ── Password Strength ─────────────────────────────────────────────────────
@@ -217,7 +217,7 @@
       {w:"25%",  c:"#e05555",     t:"ضعيفة جداً"},
       {w:"50%",  c:"#e08c20",     t:"مقبولة"},
       {w:"75%",  c:"#d4c020",     t:"جيدة"},
-      {w:"100%", c:"#4caf7d",     t:"قوية جداً ✓"},
+      {w:"100%", c:"#4caf7d",     t:"قوية جداً"},
     ];
     var lvl = val.length === 0 ? levels[0] : levels[Math.min(score, 4)];
     bar.style.width      = lvl.w;
@@ -295,7 +295,7 @@
         }
         updateUserUI(user);
         window.closeAuthModal();
-        showToast("أهلاً " + firstName + "! تم إنشاء حسابك بنجاح 🌟", "success");
+        showToast("أهلاً " + firstName + "! تم إنشاء حسابك بنجاح", "success");
       })
       .catch(function(err) { showError("signup-error", mapError(err.code)); })
       .finally(function() { setLoading("signup-submit-btn", false); });
@@ -316,7 +316,7 @@
         updateUserUI(cred.user);
         window.closeAuthModal();
         var name = cred.user.displayName || cred.user.email.split("@")[0];
-        showToast("مرحباً " + name + " 🌙", "success");
+        showToast("مرحباً " + name, "success");
       })
       .catch(function(err) { showError("login-error", mapError(err.code)); })
       .finally(function() { setLoading("login-submit-btn", false); });
@@ -343,8 +343,8 @@
     window.closeAuthModal();
     var name = getFirstName(user.displayName || user.email.split("@")[0]);
     showToast(
-      isNew ? ("أهلاً " + name + "! تم إنشاء حسابك بـ Google 🌟")
-            : ("أهلاً " + name + "! تم الدخول بـ Google ✓"),
+      isNew ? ("أهلاً " + name + "! تم إنشاء حسابك بـ Google")
+            : ("أهلاً " + name + "! تم الدخول بـ Google"),
       "success"
     );
   }
@@ -413,8 +413,8 @@
 
     setLoading("forgot-submit-btn", true);
 
-    var NOT_FOUND = "❌ هذا البريد الإلكتروني غير مسجّل في المنصة. تأكد من كتابته بشكل صحيح أو أنشئ حساباً جديداً.";
-    var SENT = "✅ تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.\n📩 يرجى التحقق من صندوق الوارد (Inbox) أو مجلد البريد غير المرغوب (Spam).";
+    var NOT_FOUND = "هذا البريد الإلكتروني غير مسجّل في المنصة. تأكد من كتابته بشكل صحيح أو أنشئ حساباً جديداً.";
+    var SENT = "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.\nيرجى التحقق من صندوق الوارد (Inbox) أو مجلد البريد غير المرغوب (Spam).";
 
     // 1) فحص وجود الإيميل في قاعدة المستخدمين (Firebase Admin عبر /api/check-email)
     var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
@@ -461,7 +461,7 @@
       // Reset script.js state
       if (typeof window.refreshStatsUI === 'function') window.refreshStatsUI();
       updateUserUI(null);
-      showToast("تم تسجيل الخروج. إلى اللقاء! 👋", "info");
+      showToast("تم تسجيل الخروج. إلى اللقاء!", "info");
     });
   };
 
@@ -503,7 +503,7 @@
       .then(function() {
         updateUserUI(auth.currentUser);
         window.closeEditUsername();
-        showToast("تم تحديث اسمك إلى \"" + newName + "\" ✓", "success");
+        showToast("تم تحديث اسمك إلى \"" + newName + "\"", "success");
       })
       .catch(function(err) { showError("edit-username-error", mapError(err.code)); })
       .finally(function() { setLoading("edit-username-btn", false); });
@@ -559,7 +559,7 @@
       .then(function() { return user.updatePassword(newPass); })
       .then(function() {
         window.closeChangePassword();
-        showToast("تم تغيير كلمة المرور بنجاح ✓", "success");
+        showToast("تم تغيير كلمة المرور بنجاح", "success");
       })
       .catch(function(err) { showError("change-pass-error", mapError(err.code)); })
       .finally(function() { setLoading("change-pass-btn", false); });
