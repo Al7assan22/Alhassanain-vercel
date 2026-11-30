@@ -8,7 +8,7 @@
  *    and this SW's fetch handler caches each response.
  * ========================================================= */
 
-const SW_VERSION   = 'v10';
+const SW_VERSION   = 'v11';
 const SHELL_CACHE   = `hassanain-shell-${SW_VERSION}`;
 // Pages cache keeps its old name on purpose: pages users already downloaded for
 // offline reading stay available after this update.
@@ -27,6 +27,7 @@ const APP_SHELL = [
   '/css/icons.css',
   '/css/nav.css',
   '/css/splash.css',
+  '/css/home.css',
   '/js/icons.js',
   '/js/auth.js',
   '/js/script.js',
@@ -108,25 +109,29 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // ---- 2) Same-origin app shell: cache-first, fall back to network ----
+  // ---- 2) Same-origin app shell: NETWORK-FIRST, cache only when offline ----
+  // Online → always the latest files (so every GitHub/Vercel update shows up at once,
+  // with no need to clear anything). Offline → the cached copy keeps the app working.
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req)
-          .then((res) => {
-            if (res && res.ok) {
-              const copy = res.clone();
-              caches.open(SHELL_CACHE).then((c) => c.put(req, copy));
-            }
-            return res;
-          })
-          .catch(() => {
-            // Offline + not cached + it's a navigation → show the app shell
-            if (req.mode === 'navigate') return caches.match('/index.html');
-            return new Response('', { status: 504 });
-          });
-      })
+      (async () => {
+        try {
+          const res = await fetch(req, req.mode === 'navigate' ? undefined : { cache: 'no-cache' });
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        } catch (e) {
+          const cached = await caches.match(req);
+          if (cached) return cached;
+          if (req.mode === 'navigate') {
+            const shell = await caches.match('/index.html');
+            if (shell) return shell;
+          }
+          return new Response('', { status: 504 });
+        }
+      })()
     );
     return;
   }
