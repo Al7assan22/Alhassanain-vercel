@@ -1,0 +1,105 @@
+/* =====================================================================
+ * كروت الصفحة الرئيسية — الشكل الجديد (بنتو + صف الأدوات اليومية)
+ * باقي الصفحة الرئيسية زي ما هي. الألوان من متغيّرات الثيم.
+ * ===================================================================== */
+
+.hm-cards { margin: 8px 0 0; }
+.hm-cards .hm-section:first-child .hm-title { margin-top: 18px; }
+
+/* ---------- الأقسام ---------- */
+.hm-title {
+  display: flex; align-items: center; gap: 14px; margin: 40px 0 16px;
+  font-family: 'Reem Kufi', 'Cairo', sans-serif; font-weight: 700; font-size: 22px;
+  color: var(--text-primary);
+}
+.hm-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.hm-ico {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border-radius: 14px; font-size: 22px; color: var(--gold);
+  background: rgba(201,168,76,0.12);
+}
+.hm-ico .ic { width: 22px; height: 22px; }
+.hm-sub { display: block; font-size: 13px; line-height: 1.6; color: var(--text-secondary); font-weight: 500; }
+
+/* بنتو: أحجام مختلفة بحسب أهمية القسم */
+.hm-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: 14px; }
+.hm-tile {
+  position: relative; overflow: hidden; text-align: start; font-family: inherit; color: inherit;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 5px;
+  padding: 22px; border-radius: 24px; cursor: pointer;
+  background: var(--bg-card); border: 1px solid var(--border);
+  transition: border-color .2s, background-color .2s;
+}
+.hm-tile:hover { border-color: var(--border-gold); background-color: var(--bg-card-hover); }
+.hm-tile strong { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+.hm-tile .hm-ico { margin-bottom: auto; }
+
+.hm-t-mushaf { grid-column: span 5; grid-row: span 2; min-height: 300px; padding: 26px; }
+.hm-t-mushaf strong { font-size: 24px; font-family: 'Reem Kufi', 'Cairo', sans-serif; }
+.hm-t-listen { grid-column: span 4; background-color: color-mix(in srgb, var(--teal) 10%, var(--bg-card)); }
+.hm-t-radio  { grid-column: span 3; background-color: color-mix(in srgb, var(--teal) 10%, var(--bg-card)); }
+.hm-t-listen .hm-ico { color: var(--teal-light); background: rgba(34,197,176,0.14); }
+.hm-t-memo   { grid-column: span 4; }
+.hm-t-last   { grid-column: span 3; }
+[data-theme="light"] .hm-t-listen .hm-ico { color: var(--teal); }
+
+.hm-live {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: auto;
+  font-size: 12px; font-weight: 700; color: var(--teal-light);
+}
+[data-theme="light"] .hm-live { color: var(--teal); }
+.hm-live i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .hm-live i { animation: hmLive 1.8s ease-in-out infinite; }
+}
+@keyframes hmLive { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+
+/* صفحة المصحف المصغّرة (زخرفة) */
+.hm-page {
+  position: absolute; top: 24px; left: 26px; width: 128px; aspect-ratio: 3 / 4.1;
+  padding: 16px 13px; border-radius: 8px; transform: rotate(-5deg);
+  background: #f6efdc; border: 1px solid #d8c48a;
+  box-shadow: 0 14px 30px -14px rgba(0,0,0,.55), inset 0 0 0 4px #f6efdc, inset 0 0 0 5px rgba(184,146,58,.55);
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform .3s ease;
+}
+.hm-tile:hover .hm-page { transform: rotate(-3deg) translateY(-3px); }
+.hm-page i { display: block; height: 3px; border-radius: 2px; background: rgba(60,42,14,.62); }
+.hm-page i:nth-child(1) { height: 9px; background: rgba(184,146,58,.55); margin-bottom: 2px; }
+.hm-page i:nth-child(5) { width: 86%; margin-inline-start: auto; }
+.hm-page i:nth-child(8) { width: 54%; margin-inline-start: auto; }
+
+/* خط الأدوات اليومية */
+.hm-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.hm-chip {
+  display: flex; align-items: center; gap: 12px; text-align: start;
+  padding: 14px 16px; border-radius: 20px; cursor: pointer; font-family: inherit; color: inherit;
+  background: var(--bg-card); border: 1px solid var(--border);
+  transition: border-color .2s, background-color .2s;
+}
+.hm-chip:hover { border-color: var(--border-gold); background-color: var(--bg-card-hover); }
+.hm-chip strong { display: block; font-size: 14px; font-weight: 700; color: var(--text-primary); line-height: 1.4; }
+.hm-chip .hm-sub { font-size: 12px; line-height: 1.5; }
+.hm-chip .hm-ico { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
+
+.hm-tile:focus-visible, .hm-chip:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 3px;
+}
+
+/* ---------- الشاشات الأصغر ---------- */
+@media (max-width: 1000px) {
+  .hm-t-mushaf { grid-column: span 12; grid-row: auto; min-height: 240px; }
+  .hm-t-listen, .hm-t-radio, .hm-t-memo, .hm-t-last { grid-column: span 6; }
+  .hm-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .hm-t-listen, .hm-t-radio, .hm-t-memo, .hm-t-last { grid-column: span 12; }
+  .hm-bento { grid-auto-rows: minmax(120px, auto); }
+  .hm-tile { padding: 18px; }
+  .hm-t-mushaf { min-height: 220px; }
+  .hm-page { width: 96px; top: 18px; left: 18px; }
+  .hm-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-chip:last-child { grid-column: 1 / -1; }
+  .hm-title { margin-top: 32px; }
+}
