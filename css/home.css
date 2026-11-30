@@ -37,18 +37,15 @@
 
 .hm-t-mushaf { grid-column: span 5; grid-row: span 2; min-height: 300px; padding: 26px; }
 .hm-t-mushaf strong { font-size: 24px; font-family: 'Reem Kufi', 'Cairo', sans-serif; }
-.hm-t-listen { grid-column: span 4; background-color: color-mix(in srgb, var(--teal) 10%, var(--bg-card)); }
-.hm-t-radio  { grid-column: span 3; background-color: color-mix(in srgb, var(--teal) 10%, var(--bg-card)); }
-.hm-t-listen .hm-ico { color: var(--teal-light); background: rgba(34,197,176,0.14); }
+.hm-t-listen { grid-column: span 4; }
+.hm-t-radio  { grid-column: span 3; }
 .hm-t-memo   { grid-column: span 4; }
 .hm-t-last   { grid-column: span 3; }
-[data-theme="light"] .hm-t-listen .hm-ico { color: var(--teal); }
 
 .hm-live {
   display: inline-flex; align-items: center; gap: 8px; margin-bottom: auto;
-  font-size: 12px; font-weight: 700; color: var(--teal-light);
+  font-size: 12px; font-weight: 700; color: var(--gold);
 }
-[data-theme="light"] .hm-live { color: var(--teal); }
 .hm-live i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 @media (prefers-reduced-motion: no-preference) {
   .hm-live i { animation: hmLive 1.8s ease-in-out infinite; }
